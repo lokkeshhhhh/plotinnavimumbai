@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  /* colour */
+  --color-ink:    #12261D;
+  --color-canopy: #1E4D3A;
+  --color-moss:   #3D6B54;
+  --color-sprout: #83A83B;
+  --color-paper:  #FAFAF7;
+  --color-panel:  #EFF1EA;
+  --color-sand:   #E8E2D5;
+  --color-line:   #D6DACD;
+  --color-muted:  #5C6B60;
+  --color-amber:  #A66A16;
+
+  /* type */
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans:    var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono:    var(--font-plex-mono), ui-monospace, monospace;
+
+  /* radius */
+  --radius-sm: 4px;
+  --radius:    8px;
+  --radius-lg: 16px;
+
+  /* elevation */
+  --shadow-card:  0 1px 2px rgb(18 38 29 / 0.04), 0 4px 12px rgb(18 38 29 / 0.05);
+  --shadow-float: 0 4px 16px rgb(18 38 29 / 0.18);
+
+  /* motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* shadcn variable bridge — REPLACES the default blue-adjacent palette */
+:root {
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+  --card: #FFFFFF;
+  --card-foreground: var(--color-ink);
+  --primary: var(--color-canopy);
+  --primary-foreground: #FFFFFF;
+  --secondary: var(--color-panel);
+  --secondary-foreground: var(--color-ink);
+  --muted: var(--color-panel);
+  --muted-foreground: var(--color-muted);
+  --accent: var(--color-sprout);
+  --accent-foreground: var(--color-ink);
+  --border: var(--color-line);
+  --input: var(--color-line);
+  --ring: var(--color-sprout);
+  --destructive: var(--color-amber);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; }
+  :focus-visible {
+    outline: 2px solid var(--color-sprout);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  ::selection { background: var(--color-sprout); color: var(--color-ink); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
