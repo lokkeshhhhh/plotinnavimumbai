@@ -31,7 +31,7 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* shadcn variable bridge — REPLACES the default blue-adjacent palette */
+/* shadcn variable bridge — REPLACES the default palette */
 :root {
   --background: var(--color-paper);
   --foreground: var(--color-ink);

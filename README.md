@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PlotInNaviMumbai — Web Application & Advisory Platform
 
-## Getting Started
+The digital home and advisory platform for **PlotInNaviMumbai**, providing honest, independent property and land guidance across Navi Mumbai (Ulwe, Kharghar, Panvel, Taloja, Dronagiri).
 
-First, run the development server:
+Built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4**, and **shadcn/ui** with a strict, brand-tailored color token system.
 
+---
+
+## 1. Architecture Highlights
+
+- **Zero Database / Pure Content in Git**: All properties, FAQs, services, and educational articles are strictly typed TypeScript/data files under `src/content/`.
+- **Prebuild Content Guard**: `scripts/check-content.ts` validates that no sample test plots can ever be built for production.
+- **WhatsApp-First Pipeline**: Primary conversion paths trigger direct WhatsApp deep links (`https://wa.me/`) with pre-filled context. Form submissions are validated server-side and routed via WhatsApp Cloud API / Resend fallback.
+- **Design Tokens**: Canopy Green (`#1E4D3A`), Sprout Accent (`#83A83B`), Paper Background (`#FAFAF7`), Panel (`#EFF1EA`), Sand (`#E8E2D5`), Ink Text (`#12261D`), Line (`#D6DACD`).
+
+---
+
+## 2. Getting Started
+
+### Development
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+Open [http://localhost:3000](http://localhost:3000).
+
+### Content Validation & Build
+```bash
+npm run prebuild   # Runs content safety checks
+npm run build      # Static site generation & type check
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 3. Managing Content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Adding or Updating a Property
+1. Create or edit a file in `src/content/properties/` (e.g. `ulwe-sector-19.ts`).
+2. Export the property object conforming to the `Property` interface in `src/types/index.ts`.
+3. Register the file in `src/content/properties/index.ts`.
+4. Ensure `published: true` and `isSample: false` for live properties.
 
-## Learn More
+### Updating Contact Details
+Edit `src/content/site.ts` or set the following environment variables:
+- `NEXT_PUBLIC_WHATSAPP_NUMBER`: 10/12-digit number (e.g. `919876543210`)
+- `NEXT_PUBLIC_PHONE`: Display phone number (e.g. `+91 98765 43210`)
 
-To learn more about Next.js, take a look at the following resources:
+### Publishing Educational Insights
+Add articles to `src/content/insights/index.ts`. Published articles will automatically appear on `/insights` and `/sitemap.xml`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 4. Environment Configuration
 
-## Deploy on Vercel
+Copy `.env.example` to `.env.local` to customize variables:
+```bash
+# Public
+NEXT_PUBLIC_SITE_URL=https://plotinnavimumbai.com
+NEXT_PUBLIC_WHATSAPP_NUMBER=919876543210
+NEXT_PUBLIC_PHONE="+91 98765 43210"
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# Server-only (Optional WhatsApp Cloud API notification)
+WHATSAPP_PHONE_NUMBER_ID=
+WHATSAPP_ACCESS_TOKEN=
+WHATSAPP_OWNER_NUMBER=
+WHATSAPP_TEMPLATE_NAME=new_website_enquiry
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Email fallback (Optional)
+RESEND_API_KEY=
+LEAD_NOTIFY_EMAIL=
+```
+
+---
+
+## 5. Deployment
+
+Deployable to Vercel, Cloudflare Pages, or any modern Node hosting provider. Simply connect the Git repository and configure production environment variables.

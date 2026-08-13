@@ -1,9 +1,8 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getAllProperties, getPropertyBySlug, getPropertiesByNode } from '@/lib/properties';
+import { getAllProperties, getPropertyBySlug } from '@/lib/properties';
 import { nodes } from '@/content/nodes';
 import { Container } from '@/components/layout/Container';
-import { Section } from '@/components/layout/Section';
 import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { PropertyGallery } from '@/components/property/PropertyGallery';
 import { VerificationRecord } from '@/components/property/VerificationRecord';
@@ -12,6 +11,8 @@ import { PropertyFit } from '@/components/property/PropertyFit';
 import { NearbyLandmarks } from '@/components/property/NearbyLandmarks';
 import { PropertyEnquiryPanel } from '@/components/property/PropertyEnquiryPanel';
 import { StatusPill } from '@/components/shared/StatusPill';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { realEstateListingSchema, breadcrumbListSchema } from '@/lib/jsonld';
 
 type Props = {
   params: Promise<{ node: string; slug: string }>;
@@ -50,17 +51,24 @@ export default async function PropertyDetailPage({ params }: Props) {
   const node = nodes.find((n) => n.slug === property.node);
   const nodeName = node ? node.name : property.node;
 
+  const breadcrumbs = [
+    { label: 'Home', href: '/' },
+    { label: 'Properties', href: '/properties' },
+    { label: nodeName, href: `/properties/${property.node}` },
+    { label: property.name },
+  ];
+
   return (
     <main className="bg-paper pb-20">
+      <JsonLd
+        data={[
+          realEstateListingSchema(property),
+          breadcrumbListSchema(breadcrumbs),
+        ]}
+      />
+
       <Container className="pt-24 sm:pt-32">
-        <Breadcrumbs
-          items={[
-            { label: 'Home', href: '/' },
-            { label: 'Properties', href: '/properties' },
-            { label: nodeName, href: `/properties/${property.node}` },
-            { label: property.name },
-          ]}
-        />
+        <Breadcrumbs items={breadcrumbs} />
 
         {/* Gallery */}
         <div className="mt-6 mb-10">
@@ -75,7 +83,6 @@ export default async function PropertyDetailPage({ params }: Props) {
         <div className="flex flex-col md:flex-row gap-12 lg:gap-16">
           {/* Main Content (Left) */}
           <div className="flex-1 w-full max-w-[760px] flex flex-col gap-12">
-            
             {/* Header Area */}
             <div>
               <div className="flex flex-wrap items-center gap-3 mb-4">
@@ -83,10 +90,10 @@ export default async function PropertyDetailPage({ params }: Props) {
                   {nodeName} {property.location.sector ? `· ${property.location.sector}` : ''}
                 </div>
                 {property.availability === 'sold-out' && (
-                  <StatusPill status="sold-out" label="Sold Out" />
+                  <StatusPill status="not-applicable" label="Sold Out" />
                 )}
                 {property.availability === 'few-remaining' && (
-                  <StatusPill status="few-remaining" label="Few Remaining" />
+                  <StatusPill status="under-review" label="Few Remaining" />
                 )}
               </div>
               <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink mb-3">
@@ -157,7 +164,7 @@ export default async function PropertyDetailPage({ params }: Props) {
 
             {/* Nearby */}
             <NearbyLandmarks nearby={property.nearby} />
-            
+
             {/* Connectivity */}
             {property.connectivity.length > 0 && (
               <div className="pt-8 border-t border-line">
@@ -174,7 +181,7 @@ export default async function PropertyDetailPage({ params }: Props) {
                 </ul>
               </div>
             )}
-            
+
             {/* Notes */}
             {property.notes && property.notes.length > 0 && (
               <div className="pt-8 border-t border-line">
@@ -190,7 +197,6 @@ export default async function PropertyDetailPage({ params }: Props) {
                 </ul>
               </div>
             )}
-
           </div>
 
           {/* Sidebar Enquiry (Desktop) */}

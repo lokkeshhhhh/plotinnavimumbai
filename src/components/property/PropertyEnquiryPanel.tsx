@@ -1,10 +1,10 @@
 import Link from 'next/link';
 import { Property } from '@/types';
 import { formatINR } from '@/lib/utils';
-import { buttonVariants } from '@/components/ui/button';
-// Note: We'll replace this with the real WhatsAppButton in Phase 7
-// For now, it just renders a button.
-import { MessageSquare } from 'lucide-react';
+import { WhatsAppButton } from '@/components/whatsapp/WhatsAppButton';
+import { waMessages } from '@/lib/whatsapp';
+import { site } from '@/content/site';
+import { Phone } from 'lucide-react';
 
 interface PropertyEnquiryPanelProps {
   property: Property;
@@ -22,8 +22,10 @@ export function PropertyEnquiryPanel({ property, className }: PropertyEnquiryPan
     }
   }
 
+  const phoneLink = site.phone ? `tel:${site.phone.replace(/\s+/g, '')}` : '/contact';
+
   return (
-    <div className={`flex flex-col border border-line rounded-[8px] bg-white p-6 md:sticky md:top-24 ${className || ''}`}>
+    <div className={`flex flex-col border border-line rounded-[var(--radius)] bg-white p-6 md:sticky md:top-24 ${className || ''}`}>
       <div className="mb-6 pb-6 border-b border-line">
         <h3 className="font-display text-2xl font-medium text-ink mb-2">
           {priceString}
@@ -41,34 +43,33 @@ export function PropertyEnquiryPanel({ property, className }: PropertyEnquiryPan
           {property.plotSizes.map((size, idx) => (
             <li key={idx} className="flex justify-between text-sm text-ink">
               <span>{size.label}</span>
-              <span className="font-mono">{size.sqft} sq ft</span>
+              <span className="font-mono text-muted">{size.sqft.toLocaleString('en-IN')} sq ft</span>
             </li>
           ))}
         </ul>
       </div>
 
       <div className="flex flex-col gap-3">
-        <Link 
-          href={`https://wa.me/919876543210?text=Hi PlotInNaviMumbai, I'm interested in ${property.name}.`} 
-          target="_blank" 
-          rel="noopener noreferrer"
-          className={buttonVariants({ variant: 'default', className: 'w-full bg-canopy hover:bg-moss text-white h-12' })}
-        >
-          <MessageSquare className="w-4 h-4 mr-2" />
-          Ask about this plot
-        </Link>
+        <WhatsAppButton
+          message={waMessages.property(property)}
+          variant="primary"
+          source={`property-${property.slug}`}
+          label="Ask about this plot"
+          className="w-full h-12"
+        />
 
-        <Link 
-          href="tel:+919876543210"
-          className={buttonVariants({ variant: 'outline', className: 'w-full h-12' })}
+        <a
+          href={phoneLink}
+          className="inline-flex items-center justify-center font-sans font-medium transition-colors border border-line bg-white hover:bg-panel text-ink h-12 px-5 py-3 rounded-[var(--radius)] text-[0.9375rem] gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sprout focus-visible:ring-offset-2"
         >
-          Call us directly
-        </Link>
+          <Phone className="w-4 h-4 shrink-0" />
+          <span>{site.phone ? `Call ${site.phone}` : 'Call us directly'}</span>
+        </a>
 
         <div className="mt-2 text-center">
-          <Link 
-            href="/family-property-tour" 
-            className="text-sm font-medium text-moss hover:text-ink underline underline-offset-4 decoration-moss/30 hover:decoration-ink/50 transition-colors"
+          <Link
+            href="/family-property-tour"
+            className="text-sm font-medium text-moss hover:text-ink underline underline-offset-4 decoration-moss/40 hover:decoration-ink transition-colors"
           >
             Request a Family Property Tour
           </Link>
