@@ -7,9 +7,10 @@ import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { Reveal } from '@/components/shared/Reveal';
 import { site } from '@/content/site';
 import TownshipMapWrapper from '@/components/property/TownshipMapWrapper';
+import { ConsultationForm } from '@/components/forms/ConsultationForm';
 
 export const metadata: Metadata = {
-  title: 'How to Contact | PlotInNaviMumbai',
+  title: 'How to Contact | PlotInNaviMumbai.com',
   description: 'Connect with us on WhatsApp, direct call, or visit our Navi Mumbai and Mumbai offices.',
 };
 
@@ -18,7 +19,7 @@ export default function ContactPage() {
   const whatsappVal = site.whatsapp || '917424845316';
 
   const mainPhoneUrl = `tel:${phoneVal.replace(/\s+/g, '')}`;
-  const mainWaUrl = `https://wa.me/${whatsappVal.replace(/[^0-9]/g, '')}?text=Hi%20Riyasat%20Infra%2C%20I%20would%20like%20to%20connect%20regarding%20Navi%20Mumbai%20plots.`;
+  const mainWaUrl = `https://wa.me/${whatsappVal.replace(/[^0-9]/g, '')}?text=Hi%20PlotInNaviMumbai.com%2C%20I%20would%20like%20to%20connect%20regarding%20Navi%20Mumbai%20plots.`;
 
   // Office Map Links
   const naviMumbaiMapUrl = "https://www.google.com/maps/search/?api=1&query=Riyasat+Infra+Centre+Point+Kolkhe+Panvel";
@@ -180,8 +181,35 @@ export default function ContactPage() {
         </Container>
       </Section>
 
-      {/* Interactive Corridor & Office Map Container */}
+      {/* Direct Consultation & Message Form Section */}
       <Section tone="sand" className="py-20 sm:py-28 border-b border-line">
+        <Container>
+          <div className="max-w-2xl mx-auto">
+            <Reveal>
+              <div className="text-center mb-10">
+                <span className="font-mono text-xs font-bold text-sprout uppercase tracking-widest block mb-2">
+                  REQUEST A CALLBACK
+                </span>
+                <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink tracking-tight mb-3">
+                  Leave a message or request a consultation
+                </h2>
+                <p className="font-sans text-base text-ink/80 leading-relaxed">
+                  Share your preferred property requirement below and our senior advisor will contact you within 2 business hours.
+                </p>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.1}>
+              <div className="border border-line rounded-2xl bg-[#FCFAF6] p-7 sm:p-10 shadow-card">
+                <ConsultationForm />
+              </div>
+            </Reveal>
+          </div>
+        </Container>
+      </Section>
+
+      {/* Interactive Corridor & Office Map Container */}
+      <Section tone="panel" className="py-20 sm:py-28 border-b border-line">
         <Container>
           <Reveal>
             <div className="max-w-3xl mb-12 text-center mx-auto">

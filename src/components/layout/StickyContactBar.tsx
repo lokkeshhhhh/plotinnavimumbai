@@ -40,7 +40,7 @@ export function StickyContactBar() {
   const hasWhatsApp = Boolean(site.whatsapp && site.whatsapp.trim().length > 0);
   const waUrl = hasWhatsApp
     ? buildWhatsAppUrl({
-        message: 'Hi PlotInNaviMumbai, I would like to connect regarding available land in Navi Mumbai.',
+        message: 'Hi PlotInNaviMumbai.com, I would like to connect regarding available land in Navi Mumbai.',
         number: site.whatsapp,
       })
     : site.phone

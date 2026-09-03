@@ -28,7 +28,7 @@ export function WhatsAppFloat() {
   const hasWhatsApp = Boolean(site.whatsapp && site.whatsapp.trim().length > 0);
   const href = hasWhatsApp
     ? buildWhatsAppUrl({
-        message: 'Hi PlotInNaviMumbai, I would like to connect with an advisor regarding land and plots in Navi Mumbai.',
+        message: 'Hi PlotInNaviMumbai.com, I would like to connect with an advisor regarding land and plots in Navi Mumbai.',
         number: site.whatsapp,
       })
     : site.phone

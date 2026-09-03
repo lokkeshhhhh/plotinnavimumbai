@@ -37,8 +37,8 @@ const enquirySchema = z.object({
     .min(7, 'Please enter a valid phone number')
     .refine((val) => {
       const clean = val.replace(/[\s-]/g, '');
-      // Accepts 10 digit Indian numbers starting with 6-9, or international + prefix
-      return /^[6-9]\d{9}$/.test(clean) || /^\+[1-9]\d{6,14}$/.test(clean) || /^0[6-9]\d{9}$/.test(clean);
+      // Accepts 10 digit Indian numbers starting with 6-9, 0-prefix, 91-prefix, or international + prefix
+      return /^[6-9]\d{9}$/.test(clean) || /^0[6-9]\d{9}$/.test(clean) || /^91[6-9]\d{9}$/.test(clean) || /^\+[1-9]\d{6,14}$/.test(clean);
     }, 'Enter a valid 10-digit mobile number or international number with country code'),
   preferredContact: z.enum(['whatsapp', 'call', 'video-call', 'in-person'], {
     error: 'Please select a preferred contact method',
@@ -83,7 +83,7 @@ export async function submitEnquiry(rawData: unknown): Promise<EnquiryResult> {
     const data = validation.data;
 
     // Build default WhatsApp redirection URL
-    let waText = `Hi PlotInNaviMumbai, my name is ${data.name}. `;
+    let waText = `Hi PlotInNaviMumbai.com, my name is ${data.name}. `;
     if (data.formType === 'site-visit' || data.formType === 'tour') {
       waText += `I'd like to book a Site Visit.`;
       if (data.preferredProject) {
@@ -189,7 +189,7 @@ export async function submitEnquiry(rawData: unknown): Promise<EnquiryResult> {
         const { Resend } = await import('resend');
         const resend = new Resend(process.env.RESEND_API_KEY);
         await resend.emails.send({
-          from: 'PlotInNaviMumbai <noreply@plotinnavimumbai.com>',
+          from: 'PlotInNaviMumbai.com <noreply@plotinnavimumbai.com>',
           to: process.env.LEAD_NOTIFY_EMAIL,
           subject: `[New Enquiry] ${data.name} - ${data.formType.toUpperCase()}`,
           text: `
@@ -226,7 +226,7 @@ Timestamp: ${new Date().toISOString()}
       ok: false,
       message: 'An error occurred while sending your request. Please connect with us directly on WhatsApp.',
       whatsappUrl: buildWhatsAppUrl({
-        message: 'Hi PlotInNaviMumbai, I would like to enquire about plots in Navi Mumbai.',
+        message: 'Hi PlotInNaviMumbai.com, I would like to enquire about plots in Navi Mumbai.',
         number: site.whatsapp,
       }),
     };

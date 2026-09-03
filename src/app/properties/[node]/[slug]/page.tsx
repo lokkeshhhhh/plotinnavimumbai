@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const property = getPropertyBySlug(resolvedParams.node, resolvedParams.slug);
 
   if (!property) {
-    return { title: 'Not Found | PlotInNaviMumbai' };
+    return { title: 'Not Found | PlotInNaviMumbai.com' };
   }
 
   return {

@@ -23,7 +23,7 @@ function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
 }
 
 export const metadata: Metadata = {
-  title: '100% Legal Townships Portfolio | Fixed Rates | PlotInNaviMumbai',
+  title: '100% Legal Townships Portfolio | Fixed Rates | PlotInNaviMumbai.com',
   description: '100% legal, clear-title residential and commercial plotted townships in Navi Mumbai & Panvel with strictly fixed, transparent rates. MahaRERA registered.',
 };
 
@@ -133,10 +133,7 @@ export default function PropertiesPage() {
                           {property.node.toUpperCase()} NODE
                         </span>
                       </div>
-                      <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2">
-                        <span className="px-2.5 py-1 rounded bg-ink/85 backdrop-blur-md border border-white/10 text-white text-[0.6875rem] font-mono">
-                          📸 4 Real Photos
-                        </span>
+                      <div className="absolute bottom-4 right-4 flex items-center gap-2">
                         <a
                           href={property.instagramReelUrl || site.social.instagram}
                           target="_blank"

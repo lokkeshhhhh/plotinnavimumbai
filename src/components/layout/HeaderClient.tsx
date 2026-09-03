@@ -46,7 +46,7 @@ export function HeaderClient({ nav }: { nav: readonly NavItem[] }) {
           >
             <img 
               src={isTransparent ? "/logo-light.png" : "/logo-dark.png"} 
-              alt="PlotInNaviMumbai Logo" 
+              alt="PlotInNaviMumbai.com Logo" 
               className="h-18 w-auto object-contain"
             />
           </Link>
@@ -102,7 +102,7 @@ export function HeaderClient({ nav }: { nav: readonly NavItem[] }) {
                 <Link href="/" className="flex items-center" onClick={() => setIsOpen(false)}>
                   <img 
                     src="/logo-dark.png" 
-                    alt="PlotInNaviMumbai Logo" 
+                    alt="PlotInNaviMumbai.com Logo" 
                     className="h-16 w-auto object-contain"
                   />
                 </Link>

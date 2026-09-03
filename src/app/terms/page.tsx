@@ -8,8 +8,8 @@ import { AlertCircle } from 'lucide-react';
 import { legalDisclaimer } from '@/content/services';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | PlotInNaviMumbai',
-  description: 'Terms and advisory disclaimer governing use of the PlotInNaviMumbai website.',
+  title: 'Terms of Service | PlotInNaviMumbai.com',
+  description: 'Terms and advisory disclaimer governing use of the PlotInNaviMumbai.com website.',
 };
 
 export default function TermsPage() {
@@ -55,7 +55,7 @@ export default function TermsPage() {
             <Prose>
               <h2>1. Nature of Our Practice</h2>
               <p>
-                PlotInNaviMumbai operates as an independent property advisory practice specializing in residential, commercial, and investment land parcels across Navi Mumbai. We are not a transactional open marketplace or classifieds portal.
+                PlotInNaviMumbai.com operates as an independent property advisory practice specializing in residential, commercial, and investment land parcels across Navi Mumbai. We are not a transactional open marketplace or classifieds portal.
               </p>
 
               <h2>2. Non-Legal Nature of Our Advisory</h2>

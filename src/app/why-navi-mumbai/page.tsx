@@ -30,7 +30,7 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Why Invest in Navi Mumbai — 10-Year Growth Projection & Megaprojects | PlotInNaviMumbai',
+  title: 'Why Invest in Navi Mumbai — 10-Year Growth Projection & Megaprojects | PlotInNaviMumbai.com',
   description:
     'Comprehensive 2026–2036 investment analysis: Navi Mumbai International Airport (NMIA), Atal Setu, NAINA town planning, and why plotted land is projected to grow 250%–350% over the next decade.',
 };

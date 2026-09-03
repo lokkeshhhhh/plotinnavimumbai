@@ -1,6 +1,6 @@
-# PlotInNaviMumbai — Web Application & Advisory Platform
+# PlotInNaviMumbai.com — Web Application & Advisory Platform
 
-The digital home and advisory platform for **PlotInNaviMumbai**, providing honest, independent property and land guidance across Navi Mumbai (Ulwe, Kharghar, Panvel, Taloja, Dronagiri).
+The digital home and advisory platform for **PlotInNaviMumbai.com**, providing honest, independent property and land guidance across Navi Mumbai (Ulwe, Kharghar, Panvel, Taloja, Dronagiri).
 
 Built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4**, and **shadcn/ui** with a strict, brand-tailored color token system.
 

@@ -10,7 +10,7 @@ import { waMessages } from '@/lib/whatsapp';
 import { CheckCircle, XCircle, AlertCircle, ShieldCheck } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Advisory Services | PlotInNaviMumbai',
+  title: 'Advisory Services | PlotInNaviMumbai.com',
   description:
     'Independent land advisory services across Navi Mumbai — plot search, title document coordination, family site tours, and NRI advisory.',
 };

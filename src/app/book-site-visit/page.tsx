@@ -10,7 +10,7 @@ import { waMessages } from '@/lib/whatsapp';
 import { ShieldCheck, Users, MapPin, Clock, Check, X, Sparkles } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Book a Site Visit — PlotInNaviMumbai',
+  title: 'Book a Site Visit — PlotInNaviMumbai.com',
   description:
     'Arrange a free, unhurried property visit to Riyasat Infra projects in Navi Mumbai. Zero obligation, zero cost.',
 };

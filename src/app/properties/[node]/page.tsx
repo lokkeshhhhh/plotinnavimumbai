@@ -27,11 +27,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const node = nodes.find((n) => n.slug === resolvedParams.node);
 
   if (!node) {
-    return { title: 'Not Found | PlotInNaviMumbai' };
+    return { title: 'Not Found | PlotInNaviMumbai.com' };
   }
 
   return {
-    title: `Plots in ${node.name}, Navi Mumbai | PlotInNaviMumbai`,
+    title: `Plots in ${node.name}, Navi Mumbai | PlotInNaviMumbai.com`,
     description: `Independent guidance on ${node.name} land and plots. Verify documents, check prices, and request a family tour before you buy.`,
   };
 }

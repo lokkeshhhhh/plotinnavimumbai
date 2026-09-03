@@ -11,7 +11,7 @@ import { waMessages } from '@/lib/whatsapp';
 import { HelpCircle, ShieldCheck } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Frequently Asked Questions | PlotInNaviMumbai',
+  title: 'Frequently Asked Questions | PlotInNaviMumbai.com',
   description:
     'Clear answers to questions about buying land in Navi Mumbai — 7/12 extracts, NA sanction, site visits, and NRI land regulations.',
 };

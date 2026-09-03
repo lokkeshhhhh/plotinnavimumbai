@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'About Us | PlotInNaviMumbai',
+  title: 'About Us | PlotInNaviMumbai.com',
   description:
     'Why we started an honest, independent property advisory practice for land buyers in Navi Mumbai. Our philosophy, standards, and promise.',
 };
@@ -45,7 +45,7 @@ export default function AboutPage() {
               A plot is not a product. It&apos;s someone&apos;s biggest lifetime decision.
             </h1>
             <p className="font-sans text-lg sm:text-xl text-white/85 leading-relaxed max-w-[56ch] mb-8">
-              We founded PlotInNaviMumbai because real estate guidance across the MMR region is overwhelmingly driven by developer sales quotas rather than the families investing their life savings.
+              We founded PlotInNaviMumbai.com because real estate guidance across the MMR region is overwhelmingly driven by developer sales quotas rather than the families investing their life savings.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-white/15 text-xs font-mono uppercase tracking-wider text-white/80">

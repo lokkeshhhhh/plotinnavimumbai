@@ -32,7 +32,7 @@ import { site } from '@/content/site';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: 'Plots in Navi Mumbai — Honest Property Guidance | PlotInNaviMumbai',
+  title: 'Plots in Navi Mumbai — Honest Property Guidance | PlotInNaviMumbai.com',
   description:
     'Independent advice on residential and commercial plots across Ulwe, Kharghar, Panvel, Taloja and Dronagiri. We check the documents before we recommend.',
 };

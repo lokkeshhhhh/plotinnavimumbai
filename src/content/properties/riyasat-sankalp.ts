@@ -77,23 +77,7 @@ export const riyasatSankalp: Property = {
   images: [
     { 
       src: 'https://cdn.prod.website-files.com/67b6bb5106e0b321737746fb/67e385bc25983fbde3afef5a_thumbnail.jpg', 
-      alt: 'Grand Entrance Gate of The Riyasat Sankalp township',
-      caption: 'Grand Entry Gate & Security Infrastructure'
-    },
-    { 
-      src: '/panvel-gated-township.jpg', 
-      alt: 'Plots Drone View of The Riyasat Sankalp',
-      caption: 'Plots Drone View & Boundary Demarcation'
-    },
-    { 
-      src: '/riyasat-township.png', 
-      alt: 'Master Layout Plan of The Riyasat Sankalp',
-      caption: 'Collector NA Approved Master Layout Plan'
-    },
-    { 
-      src: '/panvel-gated-township.jpg', 
-      alt: '40ft Internal Concrete Roads & Greenery',
-      caption: '40ft Wide Concrete Roads & Underground Utilities'
+      alt: 'Official grand entrance gate of The Riyasat Sankalp township' 
     }
   ],
   instagramReelUrl: 'https://www.instagram.com/realestate.nestora?igsh=M2lsMTdvMG1rcTN5&igsi=M2lsMTdvMG1rcTN5',

@@ -16,7 +16,7 @@ export function Footer() {
             <Link href="/" className="flex items-center self-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sprout rounded-sm">
               <img 
                 src="/logo-light.png" 
-                alt="PlotInNaviMumbai Logo" 
+                alt="PlotInNaviMumbai.com Logo" 
                 className="h-20 w-auto object-contain"
               />
             </Link>
@@ -156,7 +156,7 @@ export function Footer() {
               Property details, prices and approval status are shared in good faith and can change. Nothing on this website is an offer or a guarantee of investment returns. Please verify all documents independently before any transaction.
             </p>
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <p>&copy; {currentYear} {(site.legalName as string) !== 'TODO_CLIENT' ? site.legalName : 'PlotInNaviMumbai'}. All rights reserved.</p>
+              <p>&copy; {currentYear} {(site.legalName as string) !== 'TODO_CLIENT' ? site.legalName : 'PlotInNaviMumbai.com'}. All rights reserved.</p>
               <div className="flex items-center gap-6">
                 <Link href="/privacy-policy" className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sprout rounded-sm">Privacy Policy</Link>
                 <Link href="/terms" className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sprout rounded-sm">Terms of Service</Link>

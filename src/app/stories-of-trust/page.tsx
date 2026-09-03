@@ -11,7 +11,7 @@ import { WhatsAppButton } from '@/components/whatsapp/WhatsAppButton';
 import { waMessages } from '@/lib/whatsapp';
 
 export const metadata: Metadata = {
-  title: 'Stories of Trust | PlotInNaviMumbai',
+  title: 'Stories of Trust | PlotInNaviMumbai.com',
   description:
     'Client experiences and honest stories of property acquisition across Navi Mumbai. No fabricated reviews.',
 };

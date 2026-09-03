@@ -10,7 +10,7 @@ export const faqs: FAQItem[] = [
   {
     id: 'faq-1',
     category: 'Getting started',
-    question: 'How is PlotInNaviMumbai different from a regular broker or property portal?',
+    question: 'How is PlotInNaviMumbai.com different from a regular broker or property portal?',
     answer:
       'We are an independent advisory practice rather than a portal or transactional broker. We do not list hundreds of unverified plots. We curate a small, deeply researched portfolio across Navi Mumbai nodes, verify title documentation before presenting options, and tell you plainly when a plot is not right for your goals.',
   },

@@ -18,7 +18,7 @@ interface WhatsAppButtonProps {
 }
 
 export function WhatsAppButton({
-  message = 'Hi PlotInNaviMumbai, I would like to understand more about available plots in Navi Mumbai.',
+  message = 'Hi PlotInNaviMumbai.com, I would like to understand more about available plots in Navi Mumbai.',
   variant = 'primary',
   source = 'general',
   label = 'Talk to us on WhatsApp',

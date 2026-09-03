@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og';
 
 export const runtime = 'nodejs';
 
-export const alt = 'PlotInNaviMumbai — Honest Property Guidance';
+export const alt = 'PlotInNaviMumbai.com — Honest Property Guidance';
 export const size = {
   width: 1200,
   height: 630,
@@ -97,7 +97,7 @@ export default async function Image() {
               letterSpacing: '-0.01em',
             }}
           >
-            PlotInNaviMumbai
+            PlotInNaviMumbai.com
           </div>
           <div
             style={{

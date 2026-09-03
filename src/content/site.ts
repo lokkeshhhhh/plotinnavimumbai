@@ -1,5 +1,5 @@
 export const site = {
-  name: 'PlotInNaviMumbai',
+  name: 'PlotInNaviMumbai.com',
   legalName: 'Riyasat Infra & Advisory',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://plotinnavimumbai.com',
   tagline: 'Honest guidance on land in Navi Mumbai',

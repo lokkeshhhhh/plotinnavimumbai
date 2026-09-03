@@ -17,7 +17,7 @@ export const insights: InsightArticle[] = [
     description:
       'A practical step-by-step checklist of title deeds, 7/12 extract, NA orders, and encumbrance certificates required for safe land purchases.',
     date: '2026-08-01',
-    author: 'PlotInNaviMumbai Editorial Team',
+    author: 'PlotInNaviMumbai.com Editorial Team',
     tags: ['Documentation', 'Legal', 'Due Diligence'],
     readingTime: '5 min read',
     published: true,
@@ -35,7 +35,7 @@ export const insights: InsightArticle[] = [
     description:
       'Why clearance classification matters for building sanctions, home loans, and long-term security in Navi Mumbai.',
     date: '2026-07-20',
-    author: 'PlotInNaviMumbai Editorial Team',
+    author: 'PlotInNaviMumbai.com Editorial Team',
     tags: ['Zoning', 'NA Plots', 'Navi Mumbai'],
     readingTime: '4 min read',
     published: true,
@@ -52,7 +52,7 @@ export const insights: InsightArticle[] = [
     description:
       'How the Atal Setu (MTHL), Navi Mumbai International Airport, and Metro networks influence connectivity across key nodes.',
     date: '2026-07-10',
-    author: 'PlotInNaviMumbai Editorial Team',
+    author: 'PlotInNaviMumbai.com Editorial Team',
     tags: ['Infrastructure', 'Connectivity', 'Market Guide'],
     readingTime: '6 min read',
     published: true,

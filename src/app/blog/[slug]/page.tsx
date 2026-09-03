@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const article = getBlogArticleBySlug(resolvedParams.slug);
 
   if (!article) {
-    return { title: "Not Found | PlotInNaviMumbai" };
+    return { title: "Not Found | PlotInNaviMumbai.com" };
   }
 
   return {
@@ -71,7 +71,7 @@ export default async function BlogArticlePage({ params }: Props) {
     },
     "publisher": {
       "@type": "Organization",
-      "name": "PlotInNaviMumbai",
+      "name": "PlotInNaviMumbai.com",
       "logo": {
         "@type": "ImageObject",
         "url": `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://plotinnavimumbai.com"}/logo-dark.png`,

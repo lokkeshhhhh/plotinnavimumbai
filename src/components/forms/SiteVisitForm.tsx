@@ -18,11 +18,11 @@ const siteVisitFormSchema = z.object({
   phone: z
     .string()
     .trim()
-    .min(10, 'Enter a 10-digit mobile number')
+    .min(7, 'Please enter a valid phone number')
     .refine((val) => {
       const clean = val.replace(/[\s-]/g, '');
-      return /^[6-9]\d{9}$/.test(clean) || /^\+[1-9]\d{6,14}$/.test(clean);
-    }, 'Enter a valid mobile number'),
+      return /^[6-9]\d{9}$/.test(clean) || /^0[6-9]\d{9}$/.test(clean) || /^91[6-9]\d{9}$/.test(clean) || /^\+[1-9]\d{6,14}$/.test(clean);
+    }, 'Enter a valid 10-digit mobile number or international number'),
   preferredContact: z.enum(['whatsapp', 'call', 'video-call', 'in-person']),
   preferredProject: z.string().min(1, 'Please select a preferred project'),
   preferredDate: z.string().min(1, 'Please select a preferred date'),
@@ -85,7 +85,7 @@ export function SiteVisitForm({ className }: { className?: string }) {
           Site Visit Booked Successfully
         </h3>
         <p className="text-muted text-[0.9375rem] max-w-md mb-6 leading-relaxed">
-          Thank you for choosing PlotIn Navi Mumbai. We have received your booking details and will contact you shortly to coordinate the visit.
+          Thank you for choosing PlotInNaviMumbai.com. We have received your booking details and will contact you shortly to coordinate the visit.
         </p>
 
         {whatsappUrl && (

@@ -34,7 +34,7 @@ export const blogArticles: BlogArticle[] = [
     date: '2026-08-15',
     lastUpdated: '2026-08-18',
     readingTime: '5 min read',
-    author: 'PlotInNaviMumbai Editorial Team',
+    author: 'PlotInNaviMumbai.com Editorial Team',
     heroImage: '/navi-mumbai-airport.jpg',
     imageAlt: 'Terminal structure and runway of the upcoming Navi Mumbai International Airport (NMIA)',
     takeaways: [
@@ -145,7 +145,7 @@ export const blogArticles: BlogArticle[] = [
     date: '2026-07-15',
     lastUpdated: '2026-08-12',
     readingTime: '4 min read',
-    author: 'PlotInNaviMumbai Editorial Team',
+    author: 'PlotInNaviMumbai.com Editorial Team',
     heroImage: '/atal-setu.jpg',
     imageAlt: 'The 21.8 kilometer long Atal Setu Mumbai Trans Harbour Link MTHL sea bridge',
     takeaways: [

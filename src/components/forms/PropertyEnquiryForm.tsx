@@ -19,11 +19,11 @@ const propertyEnquirySchema = z.object({
   phone: z
     .string()
     .trim()
-    .min(10, 'Enter a 10-digit mobile number')
+    .min(7, 'Please enter a valid phone number')
     .refine((val) => {
       const clean = val.replace(/[\s-]/g, '');
-      return /^[6-9]\d{9}$/.test(clean) || /^\+[1-9]\d{6,14}$/.test(clean);
-    }, 'Enter a valid mobile number'),
+      return /^[6-9]\d{9}$/.test(clean) || /^0[6-9]\d{9}$/.test(clean) || /^91[6-9]\d{9}$/.test(clean) || /^\+[1-9]\d{6,14}$/.test(clean);
+    }, 'Enter a valid 10-digit mobile number or international number'),
   preferredContact: z.enum(['whatsapp', 'call', 'video-call', 'in-person']),
   message: z.string().max(800, 'Message cannot exceed 800 characters').optional(),
   propertySlug: z.string(),

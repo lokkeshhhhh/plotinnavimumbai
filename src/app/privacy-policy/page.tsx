@@ -7,8 +7,8 @@ import { Prose } from '@/components/shared/Prose';
 import { AlertCircle } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | PlotInNaviMumbai',
-  description: 'How PlotInNaviMumbai handles your contact details and enquiry data.',
+  title: 'Privacy Policy | PlotInNaviMumbai.com',
+  description: 'How PlotInNaviMumbai.com handles your contact details and enquiry data.',
 };
 
 export default function PrivacyPolicyPage() {

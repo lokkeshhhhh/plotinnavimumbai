@@ -77,23 +77,7 @@ export const riyasatBliss: Property = {
   images: [
     { 
       src: 'https://cdn.prod.website-files.com/67b6bb5106e0b321737746fb/67ff6abb3323a65b70e3ba9b_thumbnail-2.jpg', 
-      alt: 'Grand Entrance Gate of Riyasat Bliss',
-      caption: 'Grand Entry Gate & Shiv Statue Feature'
-    },
-    { 
-      src: '/panvel-gated-township.jpg', 
-      alt: 'Plots Drone View of Riyasat Bliss',
-      caption: 'Plots Drone View & Open Green Spaces'
-    },
-    { 
-      src: '/riyasat-township.png', 
-      alt: 'Master Layout Plan of Riyasat Bliss',
-      caption: 'Collector NA Sanctioned Master Layout Plan'
-    },
-    { 
-      src: '/panvel-gated-township.jpg', 
-      alt: '40ft Internal Concrete Roads & Amenities',
-      caption: '40ft Wide Internal Concrete Roads & Security Cabins'
+      alt: 'Official grand entrance gate of Riyasat Bliss' 
     }
   ],
   instagramReelUrl: 'https://www.instagram.com/realestate.nestora?igsh=M2lsMTdvMG1rcTN5&igsi=M2lsMTdvMG1rcTN5',
