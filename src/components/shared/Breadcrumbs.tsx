@@ -2,11 +2,14 @@ import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { site } from '@/content/site';
 
+import { cn } from '@/lib/utils';
+
 interface BreadcrumbsProps {
   items: { label: string; href?: string }[];
+  className?: string;
 }
 
-export function Breadcrumbs({ items }: BreadcrumbsProps) {
+export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
   // Generate JSON-LD BreadcrumbList
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -20,7 +23,7 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
   };
 
   return (
-    <nav aria-label="Breadcrumb" className="py-4">
+    <nav aria-label="Breadcrumb" className={cn("py-4", className)}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

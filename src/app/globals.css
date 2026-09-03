@@ -1,41 +1,41 @@
 @import "tailwindcss";
 
 @theme {
-  /* colour */
-  --color-ink:    #12261D;
-  --color-canopy: #1E4D3A;
-  --color-moss:   #3D6B54;
-  --color-sprout: #83A83B;
-  --color-paper:  #FAFAF7;
-  --color-panel:  #EFF1EA;
-  --color-sand:   #E8E2D5;
-  --color-line:   #D6DACD;
-  --color-muted:  #5C6B60;
-  --color-amber:  #A66A16;
+  /* Mumbai Luxury Real Estate Colour Tokens */
+  --color-ink:    #061320;
+  --color-canopy: #071524;
+  --color-moss:   #10263E;
+  --color-sprout: #D4AF37;
+  --color-amber:  #C69234;
+  --color-paper:  #F2EAE0;
+  --color-panel:  #F9F4EC;
+  --color-sand:   #E6D7C3;
+  --color-line:   #D0BFAB;
+  --color-muted:  #4E6174;
 
-  /* type */
+  /* Typography */
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-sans:    var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono:    var(--font-plex-mono), ui-monospace, monospace;
 
-  /* radius */
+  /* Border Radii */
   --radius-sm: 4px;
   --radius:    8px;
   --radius-lg: 16px;
 
-  /* elevation */
-  --shadow-card:  0 1px 2px rgb(18 38 29 / 0.04), 0 4px 12px rgb(18 38 29 / 0.05);
-  --shadow-float: 0 4px 16px rgb(18 38 29 / 0.18);
+  /* Luxury Elevations & Shadows */
+  --shadow-card:  0 2px 4px rgba(7, 21, 36, 0.04), 0 8px 24px rgba(7, 21, 36, 0.08);
+  --shadow-float: 0 12px 36px rgba(7, 21, 36, 0.22);
 
-  /* motion */
+  /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* shadcn variable bridge — REPLACES the default palette */
+/* shadcn variable bridge */
 :root {
   --background: var(--color-paper);
   --foreground: var(--color-ink);
-  --card: #FFFFFF;
+  --card: #FCFAF6;
   --card-foreground: var(--color-ink);
   --primary: var(--color-canopy);
   --primary-foreground: #FFFFFF;
@@ -62,7 +62,7 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; }
+  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; }
   :focus-visible {
     outline: 2px solid var(--color-sprout);
     outline-offset: 2px;
@@ -78,4 +78,31 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Leaflet map styling */
+.custom-leaflet-popup .leaflet-popup-content-wrapper {
+  background-color: var(--color-paper) !important;
+  color: var(--color-ink) !important;
+  border: 1px solid var(--color-line) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow-card) !important;
+  padding: 0px !important;
+  overflow: hidden;
+}
+
+.custom-leaflet-popup .leaflet-popup-content {
+  margin: 0px !important;
+  line-height: inherit !important;
+}
+
+.custom-leaflet-popup .leaflet-popup-tip {
+  background-color: var(--color-paper) !important;
+  border-left: 1px solid var(--color-line) !important;
+  border-bottom: 1px solid var(--color-line) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+.custom-leaflet-popup .leaflet-popup-close-button {
+  color: var(--color-muted) !important;
 }

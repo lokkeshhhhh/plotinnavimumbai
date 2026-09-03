@@ -1,14 +1,18 @@
 import { propertySchema } from '@/lib/schemas';
 import { Property } from '@/types';
 
-import { sampleUlwe } from './sample-ulwe';
-import { sampleKharghar } from './sample-kharghar';
-import { sampleTaloja } from './sample-taloja';
+import { riyasatSankalp } from './riyasat-sankalp';
+import { riyasatSankalpExtension } from './riyasat-sankalp-extension';
+import { riyasatBliss } from './riyasat-bliss';
+import { riyasatMontera } from './riyasat-montera';
+import { riyasatRoyalcrest } from './riyasat-royalcrest';
 
 const rawProperties: Property[] = [
-  sampleUlwe,
-  sampleKharghar,
-  sampleTaloja
+  riyasatSankalp,
+  riyasatSankalpExtension,
+  riyasatBliss,
+  riyasatMontera,
+  riyasatRoyalcrest
 ];
 
 // Validate at module load to catch errors early.

@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Phone, MessageCircle } from "lucide-react";
+import { Menu } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
@@ -28,19 +28,29 @@ export function HeaderClient({ nav }: { nav: readonly NavItem[] }) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const isHomepage = pathname === "/";
+  const isTransparent = isHomepage && !scrolled;
+
   return (
     <header
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-colors duration-200",
-        scrolled ? "bg-paper/92 backdrop-blur-sm border-b border-line" : "bg-transparent border-b border-transparent"
+        isTransparent ? "bg-transparent border-b border-transparent" : "bg-paper border-b border-line shadow-xs"
       )}
     >
       <Container>
-        <div className="flex items-center justify-between h-20">
-          <Link href="/" className="text-xl font-display font-medium tracking-tight hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sprout rounded-sm">
-            PlotInNaviMumbai
+        <div className="flex items-center justify-between h-24">
+          <Link 
+            href="/" 
+            className="flex items-center hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sprout rounded-sm"
+          >
+            <img 
+              src={isTransparent ? "/logo-light.png" : "/logo-dark.png"} 
+              alt="PlotInNaviMumbai Logo" 
+              className="h-18 w-auto object-contain"
+            />
           </Link>
-
+ 
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-8">
             <ul className="flex items-center gap-6">
@@ -51,8 +61,10 @@ export function HeaderClient({ nav }: { nav: readonly NavItem[] }) {
                     <Link 
                       href={item.href}
                       className={cn(
-                        "text-[0.9375rem] font-medium transition-colors hover:text-moss focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sprout rounded-sm relative py-1",
-                        isActive ? "text-ink" : "text-muted-foreground"
+                        "text-[0.9375rem] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sprout rounded-sm relative py-1",
+                        isTransparent 
+                          ? (isActive ? "text-sprout" : "text-white/95 hover:text-white")
+                          : (isActive ? "text-canopy" : "text-ink/90 hover:text-canopy")
                       )}
                     >
                       {item.label}
@@ -64,22 +76,35 @@ export function HeaderClient({ nav }: { nav: readonly NavItem[] }) {
                 );
               })}
             </ul>
-            <Link href="/contact" className={cn(buttonVariants(), "font-medium bg-canopy text-white hover:bg-moss h-10 px-6 rounded-[8px]")}>
-              Talk to us
+            <Link 
+              href="/book-site-visit" 
+              className={cn(
+                buttonVariants(), 
+                "font-semibold h-10 px-6 rounded-[8px] transition-colors",
+                isTransparent 
+                  ? "bg-sprout hover:bg-sprout/90 text-ink" 
+                  : "bg-canopy text-white hover:bg-moss"
+              )}
+            >
+              Book Site Visit
             </Link>
           </nav>
-
+ 
           {/* Mobile Nav Trigger */}
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
-            <SheetTrigger render={<Button variant="ghost" size="icon" className="md:hidden text-ink hover:bg-panel rounded-[8px]" />}>
+            <SheetTrigger render={<Button variant="ghost" size="icon" className={cn("md:hidden rounded-[8px] transition-colors", isTransparent ? "text-white hover:bg-white/10" : "text-ink hover:bg-panel")} />}>
               <Menu className="h-6 w-6" />
               <span className="sr-only">Toggle navigation menu</span>
             </SheetTrigger>
             <SheetContent side="right" className="w-full sm:max-w-md bg-paper flex flex-col p-0 border-l border-line">
               <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
               <div className="p-6 border-b border-line flex items-center justify-between">
-                <Link href="/" className="text-xl font-display font-medium" onClick={() => setIsOpen(false)}>
-                  PlotInNaviMumbai
+                <Link href="/" className="flex items-center" onClick={() => setIsOpen(false)}>
+                  <img 
+                    src="/logo-dark.png" 
+                    alt="PlotInNaviMumbai Logo" 
+                    className="h-16 w-auto object-contain"
+                  />
                 </Link>
                 {/* The Shadcn sheet has a built-in close button, we just rely on it */}
               </div>
@@ -108,13 +133,11 @@ export function HeaderClient({ nav }: { nav: readonly NavItem[] }) {
 
               <div className="p-6 bg-panel border-t border-line mt-auto">
                 <div className="flex flex-col gap-3">
-                  <Link href="/contact" onClick={() => setIsOpen(false)} className={cn(buttonVariants(), "w-full h-12 bg-canopy hover:bg-moss text-white rounded-[8px] justify-start gap-3 text-base")}>
-                    <MessageCircle className="h-5 w-5" />
-                    WhatsApp us
+                  <Link href="/book-site-visit" onClick={() => setIsOpen(false)} className={cn(buttonVariants(), "w-full h-12 bg-sprout hover:bg-sprout/90 text-ink rounded-[8px] justify-center gap-3 text-base font-semibold")}>
+                    Book Site Visit
                   </Link>
-                  <Link href="/contact" onClick={() => setIsOpen(false)} className={cn(buttonVariants({ variant: "outline" }), "w-full h-12 border-line text-ink hover:bg-paper rounded-[8px] justify-start gap-3 text-base")}>
-                    <Phone className="h-5 w-5" />
-                    Call us
+                  <Link href="/contact" onClick={() => setIsOpen(false)} className={cn(buttonVariants({ variant: "outline" }), "w-full h-12 border-line text-ink hover:bg-panel rounded-[8px] justify-center gap-3 text-base")}>
+                    Contact Us
                   </Link>
                 </div>
               </div>

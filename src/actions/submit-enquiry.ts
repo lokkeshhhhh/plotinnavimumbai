@@ -25,7 +25,7 @@ function checkRateLimit(ip: string): boolean {
   return true;
 }
 
-export const enquirySchema = z.object({
+const enquirySchema = z.object({
   name: z
     .string()
     .trim()
@@ -47,9 +47,12 @@ export const enquirySchema = z.object({
   preferredLocation: z.string().optional(),
   budget: z.string().optional(),
   message: z.string().max(800, 'Message cannot exceed 800 characters').optional(),
-  formType: z.enum(['consultation', 'tour', 'property-enquiry', 'contact']).default('contact'),
+  formType: z.enum(['consultation', 'tour', 'property-enquiry', 'contact', 'site-visit']).default('contact'),
   propertySlug: z.string().optional(),
   propertyName: z.string().optional(),
+  preferredProject: z.string().optional(),
+  preferredDate: z.string().optional(),
+  preferredTime: z.string().optional(),
   website: z.string().optional(), // Honeypot field
 });
 
@@ -81,8 +84,17 @@ export async function submitEnquiry(rawData: unknown): Promise<EnquiryResult> {
 
     // Build default WhatsApp redirection URL
     let waText = `Hi PlotInNaviMumbai, my name is ${data.name}. `;
-    if (data.formType === 'tour') {
-      waText += `I'd like to arrange a Family Property Tour${data.preferredLocation ? ` in ${data.preferredLocation}` : ''}.`;
+    if (data.formType === 'site-visit' || data.formType === 'tour') {
+      waText += `I'd like to book a Site Visit.`;
+      if (data.preferredProject) {
+        waText += ` Project: ${data.preferredProject}.`;
+      }
+      if (data.preferredDate) {
+        waText += ` Date: ${data.preferredDate}.`;
+      }
+      if (data.preferredTime) {
+        waText += ` Time: ${data.preferredTime}.`;
+      }
     } else if (data.formType === 'property-enquiry' && data.propertyName) {
       waText += `I'm interested in ${data.propertyName}. Could you share more details?`;
     } else if (data.formType === 'consultation') {
@@ -187,6 +199,9 @@ Name: ${data.name}
 Phone: ${data.phone}
 Preferred Contact: ${data.preferredContact}
 Form Type: ${data.formType}
+Preferred Project: ${data.preferredProject || 'N/A'}
+Preferred Date: ${data.preferredDate || 'N/A'}
+Preferred Time: ${data.preferredTime || 'N/A'}
 Looking For: ${data.lookingFor || 'N/A'}
 Preferred Location: ${data.preferredLocation || 'N/A'}
 Property: ${data.propertyName || 'N/A'}

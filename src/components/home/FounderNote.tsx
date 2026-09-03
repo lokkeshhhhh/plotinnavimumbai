@@ -28,8 +28,8 @@ export function FounderNote() {
             </div>
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-4 border-t border-ink/10">
               <div>
-                <p className="font-display font-medium text-ink text-base">Advisory Team</p>
-                <p className="font-mono text-xs text-muted">PlotInNaviMumbai</p>
+                <p className="font-display font-medium text-ink text-base">Rohit Kumawat</p>
+                <p className="font-mono text-xs text-muted">Founder, PlotInNaviMumbai</p>
               </div>
               <Link
                 href="/why-we-exist"

@@ -1,8 +1,10 @@
 import { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getAllProperties, getPropertyBySlug } from '@/lib/properties';
 import { nodes } from '@/content/nodes';
 import { Container } from '@/components/layout/Container';
+import { Section } from '@/components/layout/Section';
 import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { PropertyGallery } from '@/components/property/PropertyGallery';
 import { VerificationRecord } from '@/components/property/VerificationRecord';
@@ -13,6 +15,7 @@ import { PropertyEnquiryPanel } from '@/components/property/PropertyEnquiryPanel
 import { StatusPill } from '@/components/shared/StatusPill';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { realEstateListingSchema, breadcrumbListSchema } from '@/lib/jsonld';
+import { ShieldCheck, CheckCircle2, ArrowRight, MapPin, Building, Sparkles } from 'lucide-react';
 
 type Props = {
   params: Promise<{ node: string; slug: string }>;
@@ -58,8 +61,16 @@ export default async function PropertyDetailPage({ params }: Props) {
     { label: property.name },
   ];
 
+  // Calculate size string
+  const sizes = property.plotSizes.map((s) => s.sqft);
+  const minSize = Math.min(...sizes);
+  const maxSize = Math.max(...sizes);
+  const sizeString = minSize === maxSize
+    ? `${minSize} sq ft`
+    : `${minSize} – ${maxSize} sq ft`;
+
   return (
-    <main className="bg-paper pb-20">
+    <main className="bg-paper min-h-screen">
       <JsonLd
         data={[
           realEstateListingSchema(property),
@@ -67,11 +78,55 @@ export default async function PropertyDetailPage({ params }: Props) {
         ]}
       />
 
-      <Container className="pt-24 sm:pt-32">
-        <Breadcrumbs items={breadcrumbs} />
+      {/* Header Banner & Breadcrumbs */}
+      <section className="pt-28 pb-6 sm:pt-36 border-b border-line bg-panel">
+        <Container>
+          <Breadcrumbs items={breadcrumbs} />
 
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mt-6">
+            <div>
+              <div className="flex flex-wrap items-center gap-2.5 mb-3">
+                <span className="font-mono text-[0.6875rem] font-bold tracking-wider uppercase text-sprout bg-ink px-2.5 py-1 rounded">
+                  {nodeName} {property.location.sector ? `· ${property.location.sector}` : ''}
+                </span>
+                {property.verification.rera.reference && (
+                  <span className="font-mono text-[0.6875rem] font-medium text-canopy bg-white border border-line px-2.5 py-1 rounded flex items-center gap-1">
+                    <ShieldCheck className="w-3.5 h-3.5 text-sprout" /> MahaRERA: {property.verification.rera.reference}
+                  </span>
+                )}
+                {property.availability === 'sold-out' && (
+                  <StatusPill status="not-applicable" label="Sold Out" />
+                )}
+                {property.availability === 'few-remaining' && (
+                  <StatusPill status="under-review" label="Few Remaining" />
+                )}
+              </div>
+              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-ink uppercase tracking-tight mb-2">
+                {property.name}
+              </h1>
+              <p className="text-base sm:text-lg text-ink/80 max-w-2xl">
+                {property.tagline}
+              </p>
+            </div>
+
+            <div className="p-4 bg-white rounded-xl border border-line shadow-xs shrink-0 text-left md:text-right">
+              <div className="font-mono text-[0.625rem] font-bold text-muted uppercase tracking-wider">
+                Plot Configuration
+              </div>
+              <div className="font-display text-lg font-bold text-ink">
+                {sizeString}
+              </div>
+              <div className="font-mono text-xs text-canopy font-semibold">
+                {property.priceNote || 'Price on Request'}
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <Container className="py-10">
         {/* Gallery */}
-        <div className="mt-6 mb-10">
+        <div className="mb-10">
           <PropertyGallery images={property.images} name={property.name} />
         </div>
 
@@ -80,50 +135,34 @@ export default async function PropertyDetailPage({ params }: Props) {
           <PropertyEnquiryPanel property={property} />
         </div>
 
-        <div className="flex flex-col md:flex-row gap-12 lg:gap-16">
-          {/* Main Content (Left) */}
-          <div className="flex-1 w-full max-w-[760px] flex flex-col gap-12">
-            {/* Header Area */}
-            <div>
-              <div className="flex flex-wrap items-center gap-3 mb-4">
-                <div className="font-mono text-[0.6875rem] font-medium tracking-[0.12em] uppercase text-muted">
-                  {nodeName} {property.location.sector ? `· ${property.location.sector}` : ''}
-                </div>
-                {property.availability === 'sold-out' && (
-                  <StatusPill status="not-applicable" label="Sold Out" />
-                )}
-                {property.availability === 'few-remaining' && (
-                  <StatusPill status="under-review" label="Few Remaining" />
-                )}
+        <div className="flex flex-col md:flex-row gap-10 lg:gap-14 items-start">
+          {/* Main Content (Left Column) */}
+          <div className="flex-1 w-full max-w-[760px] flex flex-col gap-10">
+            {/* Overview Card */}
+            <div className="bg-white rounded-2xl border border-line p-6 sm:p-8 shadow-xs">
+              <h2 className="font-display text-xl sm:text-2xl font-semibold text-ink mb-4 flex items-center gap-2">
+                <Building className="w-5 h-5 text-canopy" />
+                Project Overview
+              </h2>
+              <div className="space-y-4 font-sans text-base text-ink/85 leading-relaxed">
+                {property.overview.map((paragraph, idx) => (
+                  <p key={idx}>{paragraph}</p>
+                ))}
               </div>
-              <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink mb-3">
-                {property.name}
-              </h1>
-              <p className="text-lg text-muted">
-                {property.tagline}
-              </p>
             </div>
 
-            {/* Overview */}
-            <div className="space-y-4">
-              {property.overview.map((paragraph, idx) => (
-                <p key={idx} className="text-ink leading-relaxed">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-
-            {/* Highlights */}
+            {/* Highlights Card */}
             {property.highlights.length > 0 && (
-              <div>
-                <h2 className="font-mono text-xs font-medium uppercase tracking-wider text-muted mb-4">
-                  Highlights
+              <div className="bg-white rounded-2xl border border-line p-6 sm:p-8 shadow-xs">
+                <h2 className="font-display text-xl font-semibold text-ink mb-5 flex items-center gap-2">
+                  <Sparkles className="w-5 h-5 text-sprout" />
+                  Key Project Highlights
                 </h2>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-6">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {property.highlights.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-3">
-                      <span className="w-1.5 h-1.5 rounded-full bg-canopy shrink-0 mt-2" />
-                      <span className="text-ink">{item}</span>
+                    <li key={idx} className="p-3.5 bg-panel rounded-lg border border-line/60 flex items-start gap-3">
+                      <CheckCircle2 className="w-4 h-4 text-canopy shrink-0 mt-0.5" />
+                      <span className="font-sans text-sm text-ink font-medium">{item}</span>
                     </li>
                   ))}
                 </ul>
@@ -131,66 +170,73 @@ export default async function PropertyDetailPage({ params }: Props) {
             )}
 
             {/* Why We Like This */}
-            <WhyWeLikeThis whyWeLikeThis={property.whyWeLikeThis} />
+            <div className="bg-white rounded-2xl border border-line p-6 sm:p-8 shadow-xs">
+              <WhyWeLikeThis whyWeLikeThis={property.whyWeLikeThis} />
+            </div>
 
             {/* Verification Record */}
-            <VerificationRecord verification={property.verification} />
+            <div className="bg-white rounded-2xl border border-line p-6 sm:p-8 shadow-xs">
+              <VerificationRecord verification={property.verification} />
+            </div>
 
             {/* Property Fit */}
             {property.fit && property.fit.length > 0 && (
-              <div>
-                <h2 className="font-mono text-xs font-medium uppercase tracking-wider text-muted mb-4">
-                  Who it suits
+              <div className="bg-white rounded-2xl border border-line p-6 sm:p-8 shadow-xs">
+                <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-muted mb-4">
+                  Buyer Profile Suitability
                 </h2>
                 <PropertyFit fit={property.fit} />
               </div>
             )}
 
-            {/* Amenities & Infrastructure */}
+            {/* Amenities & Site Infrastructure */}
             {property.amenities.length > 0 && (
-              <div>
-                <h2 className="font-mono text-xs font-medium uppercase tracking-wider text-muted mb-4">
-                  Site Infrastructure
+              <div className="bg-white rounded-2xl border border-line p-6 sm:p-8 shadow-xs">
+                <h2 className="font-display text-xl font-semibold text-ink mb-4">
+                  Site Amenities & Infrastructure
                 </h2>
-                <ul className="flex flex-wrap gap-x-8 gap-y-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {property.amenities.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-2 text-ink">
-                      <span className="text-moss">✓</span> {item}
-                    </li>
+                    <div key={idx} className="p-3 bg-panel rounded-lg border border-line/60 flex items-start gap-2.5 text-ink">
+                      <span className="text-canopy font-bold">✓</span>
+                      <span className="text-sm font-sans font-medium">{item}</span>
+                    </div>
                   ))}
-                </ul>
+                </div>
               </div>
             )}
 
-            {/* Nearby */}
-            <NearbyLandmarks nearby={property.nearby} />
+            {/* Nearby & Connectivity */}
+            <div className="bg-white rounded-2xl border border-line p-6 sm:p-8 shadow-xs">
+              <NearbyLandmarks nearby={property.nearby} />
 
-            {/* Connectivity */}
-            {property.connectivity.length > 0 && (
-              <div className="pt-8 border-t border-line">
-                <h2 className="font-mono text-xs font-medium uppercase tracking-wider text-muted mb-4">
-                  Connectivity
-                </h2>
-                <ul className="space-y-3">
-                  {property.connectivity.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-3 text-ink">
-                      <span className="w-1 h-1 bg-muted shrink-0 mt-2.5 rounded-full" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+              {property.connectivity.length > 0 && (
+                <div className="pt-8 border-t border-line mt-8">
+                  <h3 className="font-display text-lg font-semibold text-ink mb-4 flex items-center gap-2">
+                    <MapPin className="w-4 h-4 text-sprout" />
+                    Connectivity & Transit Links
+                  </h3>
+                  <ul className="space-y-3">
+                    {property.connectivity.map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-3 text-ink text-sm font-sans">
+                        <span className="w-1.5 h-1.5 bg-canopy shrink-0 mt-2 rounded-full" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
 
-            {/* Notes */}
+            {/* Important Notes */}
             {property.notes && property.notes.length > 0 && (
-              <div className="pt-8 border-t border-line">
-                <h2 className="font-mono text-xs font-medium uppercase tracking-wider text-muted mb-4">
-                  Important Notes
-                </h2>
-                <ul className="space-y-4">
+              <div className="bg-sand/60 rounded-2xl border border-line p-6 sm:p-8">
+                <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-ink mb-3">
+                  Advisory Notes
+                </h3>
+                <ul className="space-y-3">
                   {property.notes.map((item, idx) => (
-                    <li key={idx} className="text-sm text-muted bg-panel p-4 rounded-md">
+                    <li key={idx} className="text-sm text-ink/90 font-sans leading-relaxed">
                       {item}
                     </li>
                   ))}
@@ -199,12 +245,43 @@ export default async function PropertyDetailPage({ params }: Props) {
             )}
           </div>
 
-          {/* Sidebar Enquiry (Desktop) */}
-          <div className="hidden md:block w-full max-w-[340px] shrink-0">
+          {/* Sticky Sidebar Enquiry (Desktop) */}
+          <div className="hidden md:block w-full max-w-[340px] sticky top-28 shrink-0">
             <PropertyEnquiryPanel property={property} />
           </div>
         </div>
       </Container>
+
+      {/* Dedicated Site Visit Banner */}
+      <Section tone="canopy" className="py-20 text-white relative overflow-hidden mt-16">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-sprout/15 via-transparent to-transparent" />
+        <Container className="relative z-10 text-center max-w-2xl mx-auto">
+          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-sprout mb-3 block">
+            VERIFY IN PERSON
+          </span>
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight mb-4">
+            Arrange a Dedicated Tour of {property.name}
+          </h2>
+          <p className="font-sans text-base text-white/80 leading-relaxed mb-8">
+            Walk the actual perimeter, review physical road markers, and inspect common amenity parcels with zero sales pressure.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
+              href="/book-site-visit"
+              className="inline-flex items-center justify-center font-sans font-medium text-[0.9375rem] bg-sprout text-ink hover:bg-sprout/90 h-12 px-8 rounded-[var(--radius)] transition-colors gap-2 shadow-sm w-full sm:w-auto"
+            >
+              <span>Book Site Visit for this Township</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/properties"
+              className="inline-flex items-center justify-center font-sans font-medium text-[0.9375rem] text-white border border-white/20 bg-white/10 hover:bg-white/20 h-12 px-6 rounded-[var(--radius)] transition-colors w-full sm:w-auto"
+            >
+              View Other Townships
+            </Link>
+          </div>
+        </Container>
+      </Section>
     </main>
   );
 }

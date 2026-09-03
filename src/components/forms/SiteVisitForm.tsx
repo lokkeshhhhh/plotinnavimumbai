@@ -9,7 +9,7 @@ import { submitEnquiry } from '@/actions/submit-enquiry';
 import { MessageCircle, CheckCircle2, Loader2 } from 'lucide-react';
 import { track } from '@/lib/analytics';
 
-const tourFormSchema = z.object({
+const siteVisitFormSchema = z.object({
   name: z
     .string()
     .trim()
@@ -24,15 +24,16 @@ const tourFormSchema = z.object({
       return /^[6-9]\d{9}$/.test(clean) || /^\+[1-9]\d{6,14}$/.test(clean);
     }, 'Enter a valid mobile number'),
   preferredContact: z.enum(['whatsapp', 'call', 'video-call', 'in-person']),
-  lookingFor: z.string().min(1, 'Please select your requirement'),
-  preferredLocation: z.string().min(1, 'Please select a preferred node'),
+  preferredProject: z.string().min(1, 'Please select a preferred project'),
+  preferredDate: z.string().min(1, 'Please select a preferred date'),
+  preferredTime: z.string().min(1, 'Please select a preferred time window'),
   message: z.string().max(800, 'Notes cannot exceed 800 characters').optional(),
   website: z.string().optional(),
 });
 
-type FormData = z.infer<typeof tourFormSchema>;
+type FormData = z.infer<typeof siteVisitFormSchema>;
 
-export function TourRequestForm({ className }: { className?: string }) {
+export function SiteVisitForm({ className }: { className?: string }) {
   const [isSubmitted, setIsSubmitted] = React.useState(false);
   const [whatsappUrl, setWhatsappUrl] = React.useState<string | null>(null);
   const [serverError, setServerError] = React.useState<string | null>(null);
@@ -42,13 +43,14 @@ export function TourRequestForm({ className }: { className?: string }) {
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<FormData>({
-    resolver: zodResolver(tourFormSchema),
+    resolver: zodResolver(siteVisitFormSchema),
     defaultValues: {
       name: '',
       phone: '',
       preferredContact: 'whatsapp',
-      lookingFor: 'Residential plot',
-      preferredLocation: 'Ulwe',
+      preferredProject: 'The Riyasat Sankalp',
+      preferredDate: '',
+      preferredTime: 'Morning (9:00 AM - 12:00 PM)',
       message: '',
       website: '',
     },
@@ -59,7 +61,7 @@ export function TourRequestForm({ className }: { className?: string }) {
     setServerError(null);
     const result = await submitEnquiry({
       ...data,
-      formType: 'tour',
+      formType: 'site-visit',
     });
 
     if (result.ok) {
@@ -67,9 +69,9 @@ export function TourRequestForm({ className }: { className?: string }) {
       if (result.whatsappUrl) {
         setWhatsappUrl(result.whatsappUrl);
       }
-      track('tour_request_submitted', { location: data.preferredLocation });
+      track('site_visit_request_submitted', { project: data.preferredProject });
     } else {
-      setServerError(result.message || 'Unable to arrange tour. Please message us directly on WhatsApp.');
+      setServerError(result.message || 'Unable to book site visit. Please message us directly on WhatsApp.');
     }
   };
 
@@ -80,10 +82,10 @@ export function TourRequestForm({ className }: { className?: string }) {
           <CheckCircle2 className="w-6 h-6 text-canopy" />
         </div>
         <h3 className="font-display text-2xl font-medium text-ink mb-2">
-          Tour Request Received
+          Site Visit Booked Successfully
         </h3>
         <p className="text-muted text-[0.9375rem] max-w-md mb-6 leading-relaxed">
-          We look forward to hosting you and your family. We will get in touch to confirm the convenient date and timings.
+          Thank you for choosing PlotIn Navi Mumbai. We have received your booking details and will contact you shortly to coordinate the visit.
         </p>
 
         {whatsappUrl && (
@@ -91,7 +93,7 @@ export function TourRequestForm({ className }: { className?: string }) {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => track('whatsapp_click', { source: 'tour_success_prompt' })}
+            onClick={() => track('whatsapp_click', { source: 'site_visit_success_prompt' })}
             className="inline-flex items-center justify-center gap-2 bg-canopy hover:bg-moss text-white px-6 py-3 rounded-[var(--radius)] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sprout"
           >
             <MessageCircle className="w-4 h-4" />
@@ -101,6 +103,9 @@ export function TourRequestForm({ className }: { className?: string }) {
       </div>
     );
   }
+
+  // Get today's date formatted as YYYY-MM-DD for min date picker constraint
+  const todayISO = new Date().toISOString().split('T')[0];
 
   return (
     <form
@@ -119,9 +124,9 @@ export function TourRequestForm({ className }: { className?: string }) {
       />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <FormField label="Full Name" required error={errors.name?.message} htmlFor="tour-name">
+        <FormField label="Full Name" required error={errors.name?.message} htmlFor="visit-name">
           <input
-            id="tour-name"
+            id="visit-name"
             type="text"
             placeholder="Your name"
             {...register('name')}
@@ -134,10 +139,10 @@ export function TourRequestForm({ className }: { className?: string }) {
           required
           hint="10 digits"
           error={errors.phone?.message}
-          htmlFor="tour-phone"
+          htmlFor="visit-phone"
         >
           <input
-            id="tour-phone"
+            id="visit-phone"
             type="tel"
             placeholder="e.g. 9876543210"
             {...register('phone')}
@@ -147,9 +152,9 @@ export function TourRequestForm({ className }: { className?: string }) {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <FormField label="Preferred Contact" required error={errors.preferredContact?.message} htmlFor="tour-contact">
+        <FormField label="Preferred Contact" required error={errors.preferredContact?.message} htmlFor="visit-contact">
           <select
-            id="tour-contact"
+            id="visit-contact"
             {...register('preferredContact')}
             className="w-full px-3.5 py-2.5 rounded-[var(--radius-sm)] border border-line bg-paper text-ink text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sprout transition-all"
           >
@@ -160,46 +165,53 @@ export function TourRequestForm({ className }: { className?: string }) {
           </select>
         </FormField>
 
-        <FormField label="Area of Interest" required error={errors.preferredLocation?.message} htmlFor="tour-location">
+        <FormField label="Preferred Project" required error={errors.preferredProject?.message} htmlFor="visit-project">
           <select
-            id="tour-location"
-            {...register('preferredLocation')}
+            id="visit-project"
+            {...register('preferredProject')}
             className="w-full px-3.5 py-2.5 rounded-[var(--radius-sm)] border border-line bg-paper text-ink text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sprout transition-all"
           >
-            <option value="Ulwe">Ulwe (Near Coastal Road & Airport)</option>
-            <option value="Kharghar">Kharghar (Sector 35 / Hills / Metro)</option>
-            <option value="Panvel">Panvel / New Panvel</option>
-            <option value="Taloja">Taloja (Phase 1 & 2)</option>
-            <option value="Dronagiri">Dronagiri (Near Port & Atal Setu)</option>
-            <option value="Multiple nodes">Multiple nodes (open to guidance)</option>
+            <option value="The Riyasat Sankalp">The Riyasat Sankalp (Nadhal, Panvel)</option>
+            <option value="Sankalp Meadows">Sankalp Meadows (Nadhal, Panvel)</option>
+            <option value="Riyasat Bliss">Riyasat Bliss (Mohape, Panvel)</option>
+            <option value="General Plot Enquiry">General Plot / Other Node</option>
           </select>
         </FormField>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <FormField label="Looking For" required error={errors.lookingFor?.message} htmlFor="tour-looking">
-          <select
-            id="tour-looking"
-            {...register('lookingFor')}
-            className="w-full px-3.5 py-2.5 rounded-[var(--radius-sm)] border border-line bg-paper text-ink text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sprout transition-all"
-          >
-            <option value="Residential plot">Residential plot</option>
-            <option value="Commercial plot">Commercial plot</option>
-            <option value="Investment plot">Investment plot</option>
-            <option value="Exploring possibilities">Exploring possibilities</option>
-          </select>
-        </FormField>
-
-        <FormField label="Preferred Day or Time Window" hint="Optional" error={errors.message?.message} htmlFor="tour-notes">
+        <FormField label="Preferred Date" required error={errors.preferredDate?.message} htmlFor="visit-date">
           <input
-            id="tour-notes"
-            type="text"
-            placeholder="e.g. Saturday morning, or coming Sunday"
-            {...register('message')}
-            className="w-full px-3.5 py-2.5 rounded-[var(--radius-sm)] border border-line bg-paper text-ink text-sm placeholder:text-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sprout transition-all"
+            id="visit-date"
+            type="date"
+            min={todayISO}
+            {...register('preferredDate')}
+            className="w-full px-3.5 py-2.5 rounded-[var(--radius-sm)] border border-line bg-paper text-ink text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sprout transition-all"
           />
         </FormField>
+
+        <FormField label="Preferred Time Window" required error={errors.preferredTime?.message} htmlFor="visit-time">
+          <select
+            id="visit-time"
+            {...register('preferredTime')}
+            className="w-full px-3.5 py-2.5 rounded-[var(--radius-sm)] border border-line bg-paper text-ink text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sprout transition-all"
+          >
+            <option value="Morning (9:00 AM - 12:00 PM)">Morning (9:00 AM - 12:00 PM)</option>
+            <option value="Afternoon (12:00 PM - 3:00 PM)">Afternoon (12:00 PM - 3:00 PM)</option>
+            <option value="Evening (3:00 PM - 6:00 PM)">Evening (3:00 PM - 6:00 PM)</option>
+          </select>
+        </FormField>
       </div>
+
+      <FormField label="Additional Message or Requirements" hint="Optional" error={errors.message?.message} htmlFor="visit-notes">
+        <textarea
+          id="visit-notes"
+          rows={3}
+          placeholder="Describe your requirements or specific plot sizes you are interested in..."
+          {...register('message')}
+          className="w-full px-3.5 py-2.5 rounded-[var(--radius-sm)] border border-line bg-paper text-ink text-sm placeholder:text-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sprout transition-all resize-y"
+        />
+      </FormField>
 
       {serverError && (
         <div className="p-3 bg-amber/10 border border-amber/30 rounded-[var(--radius-sm)] text-xs text-amber">
@@ -215,15 +227,15 @@ export function TourRequestForm({ className }: { className?: string }) {
         {isSubmitting ? (
           <>
             <Loader2 className="w-4 h-4 animate-spin" />
-            <span>Submitting tour request...</span>
+            <span>Booking your site visit...</span>
           </>
         ) : (
-          <span>Arrange Family Property Tour</span>
+          <span>Book Site Visit</span>
         )}
       </button>
 
       <p className="text-[0.8125rem] text-muted text-center leading-normal">
-        Zero obligation. Zero cost. We will never rush you or ask for commitments during the visit.
+        Free unhurried visits. No token advances, no high-pressure sales pitches on site.
       </p>
     </form>
   );

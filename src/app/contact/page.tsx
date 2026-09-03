@@ -1,194 +1,245 @@
-import type { Metadata } from 'next';
+import { Metadata } from 'next';
+import { MessageCircle, Phone, MapPin, Navigation, ArrowRight, ShieldCheck, Clock } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
 import { Eyebrow } from '@/components/shared/Eyebrow';
 import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { Reveal } from '@/components/shared/Reveal';
-import { ConsultationForm } from '@/components/forms/ConsultationForm';
 import { site } from '@/content/site';
-import { buildWhatsAppUrl } from '@/lib/whatsapp';
-import { MessageCircle, Phone, Video, Users, MapPin, Mail } from 'lucide-react';
+import TownshipMapWrapper from '@/components/property/TownshipMapWrapper';
 
 export const metadata: Metadata = {
-  title: 'Contact Us | PlotInNaviMumbai',
-  description:
-    'Reach out to our property advisors via WhatsApp, phone, video consultation, or in-person across Navi Mumbai.',
+  title: 'How to Contact | PlotInNaviMumbai',
+  description: 'Connect with us on WhatsApp, direct call, or visit our Navi Mumbai and Mumbai offices.',
 };
 
 export default function ContactPage() {
-  const hasWhatsApp = Boolean(site.whatsapp && site.whatsapp.trim().length > 0);
-  const waUrl = hasWhatsApp
-    ? buildWhatsAppUrl({
-        message: 'Hi PlotInNaviMumbai, I would like to connect with an advisor regarding land and plots.',
-        number: site.whatsapp,
-      })
-    : '#';
+  const phoneVal = site.phone || '+91 74248 45316';
+  const whatsappVal = site.whatsapp || '917424845316';
 
-  const phoneUrl = site.phone ? `tel:${site.phone.replace(/\s+/g, '')}` : '#';
+  const mainPhoneUrl = `tel:${phoneVal.replace(/\s+/g, '')}`;
+  const mainWaUrl = `https://wa.me/${whatsappVal.replace(/[^0-9]/g, '')}?text=Hi%20Riyasat%20Infra%2C%20I%20would%20like%20to%20connect%20regarding%20Navi%20Mumbai%20plots.`;
 
-  const contactOptions = [
-    {
-      icon: MessageCircle,
-      title: 'WhatsApp Message',
-      desc: 'Fastest response. Share requirements or drop voice notes.',
-      action: hasWhatsApp ? 'Message on WhatsApp' : 'WhatsApp unavailable',
-      href: waUrl,
-      external: true,
-    },
-    {
-      icon: Phone,
-      title: 'Direct Phone Call',
-      desc: 'Speak directly with an advisor during working hours.',
-      action: site.phone ? `Call ${site.phone}` : 'Call on request',
-      href: phoneUrl,
-      external: false,
-    },
-    {
-      icon: Video,
-      title: 'Video Consultation',
-      desc: 'Screen-share maps, zoning plans, and plot documents.',
-      action: 'Request video slot via form below',
-      href: '#contact-form',
-      external: false,
-    },
-    {
-      icon: Users,
-      title: 'In-Person Advisory',
-      desc: 'Meet at our Navi Mumbai office or directly on site.',
-      action: 'Schedule meeting via form below',
-      href: '#contact-form',
-      external: false,
-    },
-  ];
+  // Office Map Links
+  const naviMumbaiMapUrl = "https://www.google.com/maps/search/?api=1&query=Riyasat+Infra+Centre+Point+Kolkhe+Panvel";
+  const lowerParelMapUrl = "https://www.google.com/maps/search/?api=1&query=One+Lodha+Place+Lower+Parel+West+Mumbai";
 
   return (
-    <main className="pt-24 pb-20">
-      {/* Header */}
-      <Section tone="paper" className="pt-8 pb-14 border-b border-line">
+    <main className="min-h-screen">
+      {/* Page Title & Hero - Royal Midnight Navy */}
+      <Section tone="canopy" grid={true} className="pt-28 pb-16 sm:pt-36 sm:pb-24 border-b border-white/10 text-white relative">
         <Container>
           <Breadcrumbs
             items={[
               { label: 'Home', href: '/' },
-              { label: 'Contact' },
+              { label: 'Contact Us' },
             ]}
+            className="text-white/70 [&_a]:text-white/70 [&_a:hover]:text-white [&_span]:text-white/40"
           />
           <div className="max-w-3xl mt-6">
             <div className="mb-4">
-              <Eyebrow>GET IN TOUCH</Eyebrow>
+              <Eyebrow className="text-sprout font-semibold">DIRECT CHANNELS</Eyebrow>
             </div>
-            <h1 className="font-display text-[clamp(2rem,5vw,3.5rem)] font-medium text-ink tracking-tight leading-[1.1] mb-6">
-              Let&apos;s start with a conversation.
+            <h1 className="font-display text-[clamp(2.25rem,5.5vw,3.75rem)] font-bold tracking-tight text-white uppercase leading-[1.12] mb-6">
+              Connect Directly with Our Advisory Team
             </h1>
-            <p className="font-sans text-lg text-ink/80 leading-relaxed max-w-[54ch]">
-              Whether you are ready to visit plots this weekend or simply exploring possibilities for the future, we are happy to assist.
+            <p className="font-sans text-lg sm:text-xl text-white/85 leading-relaxed max-w-[56ch] mb-8">
+              No automated call centers or junior telemarketers. You speak directly with experienced territory advisors who check the revenue records.
             </p>
-          </div>
-        </Container>
-      </Section>
 
-      {/* 4 Equal Contact Channels */}
-      <Section tone="panel" className="py-16 border-b border-line">
-        <Container>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {contactOptions.map((opt, idx) => {
-              const Icon = opt.icon;
-              return (
-                <Reveal key={opt.title} delay={idx * 0.05}>
-                  <div className="p-6 bg-white rounded-[var(--radius)] border border-line h-full flex flex-col justify-between hover:border-canopy transition-all">
-                    <div>
-                      <div className="w-10 h-10 rounded-full bg-panel text-canopy flex items-center justify-center mb-4">
-                        <Icon className="w-5 h-5" />
-                      </div>
-                      <h2 className="font-display text-lg font-medium text-ink mb-1.5">
-                        {opt.title}
-                      </h2>
-                      <p className="font-sans text-xs text-muted leading-relaxed mb-6">
-                        {opt.desc}
-                      </p>
-                    </div>
-
-                    <a
-                      href={opt.href}
-                      target={opt.external ? '_blank' : undefined}
-                      rel={opt.external ? 'noopener noreferrer' : undefined}
-                      className="font-sans text-xs font-medium text-canopy hover:text-moss underline underline-offset-4 transition-colors"
-                    >
-                      {opt.action} →
-                    </a>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
-        </Container>
-      </Section>
-
-      {/* Form and Office Location */}
-      <Section tone="paper" id="contact-form" className="py-20">
-        <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start max-w-5xl mx-auto">
-            {/* Form Column */}
-            <div className="lg:col-span-7">
-              <Reveal>
-                <div className="mb-6">
-                  <h2 className="font-display text-2xl font-medium text-ink mb-2">
-                    Send us your requirement
-                  </h2>
-                  <p className="font-sans text-sm text-muted">
-                    We will reach out exclusively via your chosen contact mode.
-                  </p>
-                </div>
-                <ConsultationForm />
-              </Reveal>
+            <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-white/15 text-xs font-mono uppercase tracking-wider text-white/80">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/10 text-sprout font-bold">
+                <Clock className="w-3.5 h-3.5 text-sprout" /> Mon – Sun: 9:30 AM – 7:30 PM
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/10 text-white font-bold">
+                <ShieldCheck className="w-3.5 h-3.5 text-sprout" /> 100% Spam-Free Privacy
+              </span>
             </div>
+          </div>
+        </Container>
+      </Section>
 
-            {/* Office Info Column */}
-            <div className="lg:col-span-5 space-y-6">
-              <Reveal delay={0.1}>
-                <div className="p-6 sm:p-8 bg-panel rounded-[var(--radius-lg)] border border-line">
-                  <h3 className="font-display text-xl font-medium text-ink mb-4">
-                    Our Operating Presence
+      {/* Contact Options Grid */}
+      <Section tone="panel" className="py-16 sm:py-24 border-b border-line">
+        <Container>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto mb-16">
+            {/* WhatsApp */}
+            <Reveal delay={0.05}>
+              <a
+                href={mainWaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group p-7 rounded-2xl bg-[#FCFAF6] border border-line shadow-card hover:border-sprout/80 transition-all duration-300 flex flex-col justify-between h-full"
+              >
+                <div>
+                  <div className="w-12 h-12 rounded-xl bg-canopy text-sprout flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <MessageCircle className="w-6 h-6" />
+                  </div>
+                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-sprout block mb-1">
+                    FASTEST RESPONSE
+                  </span>
+                  <h3 className="font-display text-xl font-bold text-ink mb-2">
+                    WhatsApp Chat
                   </h3>
-                  <div className="space-y-4 text-sm font-sans text-ink/85 leading-relaxed">
-                    <div className="flex items-start gap-3">
-                      <MapPin className="w-4 h-4 text-canopy shrink-0 mt-1" />
-                      <div>
-                        <p className="font-medium text-ink">Navi Mumbai Core Office</p>
-                        <p className="text-muted text-xs mt-0.5">
-                          {site.address.street !== 'TODO_CLIENT' ? site.address.street : 'Sector 19, Ulwe / Kharghar Nodes'}
-                        </p>
-                        <p className="text-muted text-xs">Navi Mumbai, Maharashtra, India</p>
-                      </div>
-                    </div>
-
-                    {site.phone && (
-                      <div className="flex items-center gap-3 pt-3 border-t border-line/60">
-                        <Phone className="w-4 h-4 text-canopy shrink-0" />
-                        <span className="text-muted text-xs">{site.phone}</span>
-                      </div>
-                    )}
-
-                    <div className="flex items-center gap-3 pt-3 border-t border-line/60">
-                      <Mail className="w-4 h-4 text-canopy shrink-0" />
-                      <span className="text-muted text-xs">
-                        {site.email !== 'TODO_CLIENT' ? site.email : 'advisory@plotinnavimumbai.com'}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="p-6 bg-white rounded-[var(--radius)] border border-line mt-6">
-                  <h4 className="font-mono text-xs uppercase tracking-wider text-muted mb-2">
-                    Operating Hours
-                  </h4>
-                  <p className="font-sans text-sm text-ink mb-1">Monday – Sunday: 9:00 AM – 7:00 PM IST</p>
-                  <p className="font-sans text-xs text-muted">
-                    Site visits and plot inspections arranged 7 days a week by appointment.
+                  <p className="font-sans text-xs sm:text-sm text-ink/75 leading-relaxed">
+                    Share requirements, receive plot layout PDFs, 7/12 extracts, and location coordinates instantly.
                   </p>
                 </div>
-              </Reveal>
-            </div>
+                <div className="flex items-center gap-1.5 pt-6 mt-6 border-t border-line font-mono text-xs font-bold uppercase tracking-wider text-canopy group-hover:text-sprout transition-colors">
+                  <span>Chat on WhatsApp</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </div>
+              </a>
+            </Reveal>
+
+            {/* Direct Phone Call */}
+            <Reveal delay={0.1}>
+              <a
+                href={mainPhoneUrl}
+                className="group p-7 rounded-2xl bg-[#FCFAF6] border border-line shadow-card hover:border-sprout/80 transition-all duration-300 flex flex-col justify-between h-full"
+              >
+                <div>
+                  <div className="w-12 h-12 rounded-xl bg-canopy text-white flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <Phone className="w-6 h-6 text-sprout" />
+                  </div>
+                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-sprout block mb-1">
+                    DIRECT LINE
+                  </span>
+                  <h3 className="font-display text-xl font-bold text-ink mb-2">
+                    Voice Call
+                  </h3>
+                  <p className="font-sans text-xs sm:text-sm text-ink/75 leading-relaxed">
+                    Speak directly with an advisor regarding zoning permissions, pricing trends, and registry timelines.
+                  </p>
+                </div>
+                <div className="flex items-center gap-1.5 pt-6 mt-6 border-t border-line font-mono text-xs font-bold uppercase tracking-wider text-canopy group-hover:text-sprout transition-colors">
+                  <span>{phoneVal}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </div>
+              </a>
+            </Reveal>
+
+            {/* Navi Mumbai Office */}
+            <Reveal delay={0.15}>
+              <a
+                href={naviMumbaiMapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group p-7 rounded-2xl bg-[#FCFAF6] border border-line shadow-card hover:border-sprout/80 transition-all duration-300 flex flex-col justify-between h-full"
+              >
+                <div>
+                  <div className="w-12 h-12 rounded-xl bg-canopy text-white flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <MapPin className="w-6 h-6 text-sprout" />
+                  </div>
+                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-sprout block mb-1">
+                    HEAD OFFICE
+                  </span>
+                  <h3 className="font-display text-xl font-bold text-ink mb-2">
+                    Navi Mumbai Hub
+                  </h3>
+                  <p className="font-sans text-xs sm:text-sm text-ink/75 leading-relaxed">
+                    Centre Point, Kolkhe, Mumbai-Pune Highway, Panvel. View master blueprints & survey maps.
+                  </p>
+                </div>
+                <div className="flex items-center gap-1.5 pt-6 mt-6 border-t border-line font-mono text-xs font-bold uppercase tracking-wider text-canopy group-hover:text-sprout transition-colors">
+                  <span>Get Directions</span>
+                  <Navigation className="w-3.5 h-3.5" />
+                </div>
+              </a>
+            </Reveal>
+
+            {/* Mumbai Experience Office */}
+            <Reveal delay={0.2}>
+              <a
+                href={lowerParelMapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group p-7 rounded-2xl bg-[#FCFAF6] border border-line shadow-card hover:border-sprout/80 transition-all duration-300 flex flex-col justify-between h-full"
+              >
+                <div>
+                  <div className="w-12 h-12 rounded-xl bg-canopy text-white flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <MapPin className="w-6 h-6 text-sprout" />
+                  </div>
+                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-sprout block mb-1">
+                    MUMBAI HQ
+                  </span>
+                  <h3 className="font-display text-xl font-bold text-ink mb-2">
+                    Lower Parel Hub
+                  </h3>
+                  <p className="font-sans text-xs sm:text-sm text-ink/75 leading-relaxed">
+                    One Lodha Place, Lower Parel West. Dedicated boardroom consultations for South Mumbai buyers.
+                  </p>
+                </div>
+                <div className="flex items-center gap-1.5 pt-6 mt-6 border-t border-line font-mono text-xs font-bold uppercase tracking-wider text-canopy group-hover:text-sprout transition-colors">
+                  <span>Get Directions</span>
+                  <Navigation className="w-3.5 h-3.5" />
+                </div>
+              </a>
+            </Reveal>
           </div>
+        </Container>
+      </Section>
+
+      {/* Interactive Corridor & Office Map Container */}
+      <Section tone="sand" className="py-20 sm:py-28 border-b border-line">
+        <Container>
+          <Reveal>
+            <div className="max-w-3xl mb-12 text-center mx-auto">
+              <span className="font-mono text-xs font-bold uppercase tracking-widest text-sprout block mb-2">
+                STRATEGIC CONNECTIVITY
+              </span>
+              <h2 className="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight mb-4">
+                Explore Our Office Hubs & Development Corridors
+              </h2>
+              <p className="font-sans text-base text-ink/80 leading-relaxed">
+                Both our advisory experience centers are strategically situated along high-speed corridors — minutes from the Atal Setu connector and Old Mumbai-Pune Expressway.
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.05}>
+            <div className="p-3 sm:p-4 bg-[#FCFAF6] rounded-2xl border border-line shadow-card max-w-5xl mx-auto overflow-hidden">
+              <div className="h-[400px] sm:h-[480px] w-full rounded-xl overflow-hidden">
+                <TownshipMapWrapper />
+              </div>
+            </div>
+          </Reveal>
+        </Container>
+      </Section>
+
+      {/* Bottom Guarantee Banner */}
+      <Section tone="canopy" className="py-20 sm:py-24 text-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-sprout/15 via-transparent to-transparent" />
+        <Container className="relative z-10 text-center max-w-2xl mx-auto">
+          <Reveal>
+            <div>
+              <span className="font-mono text-xs font-semibold uppercase tracking-widest text-sprout mb-3 block">
+                OUR ZERO-SPAM POLICY
+              </span>
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight mb-4">
+                Your Contact Information Stays Strictly Confidential
+              </h2>
+              <p className="font-sans text-base text-white/80 leading-relaxed mb-8">
+                We never distribute numbers to telecallers, bulk SMS aggregators, or unauthorized third parties. When you connect with us, you speak solely with our core advisory team.
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a
+                  href={mainWaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-sprout text-ink font-bold font-mono text-xs uppercase tracking-wider rounded-[var(--radius)] hover:bg-sprout/90 transition-all shadow-sm"
+                >
+                  <MessageCircle className="w-4 h-4" /> Message on WhatsApp
+                </a>
+                <a
+                  href={mainPhoneUrl}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold font-mono text-xs uppercase tracking-wider rounded-[var(--radius)] border border-white/20 transition-all"
+                >
+                  <Phone className="w-4 h-4 text-sprout" /> Call {phoneVal}
+                </a>
+              </div>
+            </div>
+          </Reveal>
         </Container>
       </Section>
     </main>

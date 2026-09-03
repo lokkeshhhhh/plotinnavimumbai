@@ -68,10 +68,10 @@ export function PropertyEnquiryPanel({ property, className }: PropertyEnquiryPan
 
         <div className="mt-2 text-center">
           <Link
-            href="/family-property-tour"
+            href="/book-site-visit"
             className="text-sm font-medium text-moss hover:text-ink underline underline-offset-4 decoration-moss/40 hover:decoration-ink transition-colors"
           >
-            Request a Family Property Tour
+            Book a Site Visit
           </Link>
         </div>
       </div>

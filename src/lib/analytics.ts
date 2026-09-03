@@ -2,6 +2,7 @@ export type AnalyticsEvent =
   | 'whatsapp_click'
   | 'phone_click'
   | 'tour_request_submitted'
+  | 'site_visit_request_submitted'
   | 'consultation_submitted'
   | 'property_enquiry_submitted'
   | 'property_view'

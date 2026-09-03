@@ -1,28 +1,33 @@
 export const site = {
   name: 'PlotInNaviMumbai',
-  legalName: 'TODO_CLIENT',
+  legalName: 'Riyasat Infra & Advisory',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://plotinnavimumbai.com',
   tagline: 'Honest guidance on land in Navi Mumbai',
   description: 'Independent advice on residential and commercial plots across Ulwe, Kharghar, Panvel, Taloja and Dronagiri. We check the documents before we recommend.',
-  phone: process.env.NEXT_PUBLIC_PHONE ?? '',
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '',  // E.164, no '+'
-  email: 'TODO_CLIENT',
+  phone: process.env.NEXT_PUBLIC_PHONE ?? '+91 74248 45316',
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '917424845316',  // E.164, no '+'
+  email: 'info@plotinnavimumbai.com',
   address: {
-    street: 'TODO_CLIENT',
-    locality: 'TODO_CLIENT',
+    street: '2nd Floor, Centre Point, Situated at S.No. 34-A, Kolkhe, Mumbai-Pune Highway, Phalaspe Phata',
+    locality: 'Panvel, Dist. Raigad',
     city: 'Navi Mumbai',
     region: 'Maharashtra',
-    postalCode: 'TODO_CLIENT',
+    postalCode: '410221',
     country: 'IN'
   },
-  reraRegistration: 'TODO_CLIENT',         // render only if present — never fabricate
-  social: { instagram: '', youtube: '', linkedin: '' },
+  reraRegistration: 'A52000021482',
+  social: {
+    instagram: 'https://www.instagram.com/realestate.nestora?igsh=M2lsMTdvMG1rcTN5&igsi=M2lsMTdvMG1rcTN5',
+    linkedin: 'https://www.linkedin.com/in/rohit-kumawat-939756367?utm_source=share_via&utm_content=profile&utm_medium=member_android',
+    facebook: 'https://www.facebook.com',
+    youtube: 'https://youtube.com/@realestate.nestora?si=J3FNDE-Lh__xPZCC'
+  },
   nav: [
-    { label: 'Properties',           href: '/properties' },
-    { label: 'Why we exist',         href: '/why-we-exist' },
-    { label: 'Services',             href: '/services' },
-    { label: 'Family Property Tour', href: '/family-property-tour' },
-    { label: 'Insights',             href: '/insights' },
-    { label: 'Contact',              href: '/contact' },
+    { label: 'Home',                 href: '/' },
+    { label: 'Why Navi Mumbai',      href: '/why-navi-mumbai' },
+    { label: 'Property Portfolio',   href: '/properties' },
+    { label: 'Blog & Q&A',           href: '/blog' },
+    { label: 'How to Contact',       href: '/contact' },
+    { label: 'About',                href: '/about' },
   ],
 } as const;

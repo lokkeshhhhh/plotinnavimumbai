@@ -27,7 +27,7 @@ export function WhyWeExist() {
               </p>
             </div>
             <Link
-              href="/why-we-exist"
+              href="/about"
               className="inline-flex items-center gap-2 font-sans text-[0.9375rem] font-medium text-moss hover:text-ink transition-colors underline underline-offset-4 decoration-moss/40 hover:decoration-ink"
             >
               <span>Read the full story</span>
