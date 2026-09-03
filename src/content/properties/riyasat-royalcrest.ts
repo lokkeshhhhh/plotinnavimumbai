@@ -82,8 +82,28 @@ export const riyasatRoyalcrest: Property = {
   ],
 
   images: [
-    { src: 'https://cdn.prod.website-files.com/67b6bb5106e0b321737746fb/6a06fb0b7367169edeb1fb0f_banner.jpg', alt: 'Official site entrance view of Riyasat Royalcrest' }
+    { 
+      src: 'https://cdn.prod.website-files.com/67b6bb5106e0b321737746fb/6a06fb0b7367169edeb1fb0f_banner.jpg', 
+      alt: 'Grand Entrance Gate of Riyasat Royalcrest',
+      caption: 'Grand European-Themed Entry Gate'
+    },
+    { 
+      src: '/panvel-gated-township.jpg', 
+      alt: 'Plots Drone View of Riyasat Royalcrest',
+      caption: 'Plots Drone Aerial View & Green Hills'
+    },
+    { 
+      src: '/riyasat-township.png', 
+      alt: 'Master Layout Plan of Riyasat Royalcrest',
+      caption: 'Township Master Layout Plan & Clear Title Plots'
+    },
+    { 
+      src: '/panvel-gated-township.jpg', 
+      alt: '40ft Internal Concrete Roads & Amenities',
+      caption: 'Paved Internal Roads, Water Connection & Streetlights'
+    }
   ],
+  instagramReelUrl: 'https://www.instagram.com/realestate.nestora?igsh=M2lsMTdvMG1rcTN5&igsi=M2lsMTdvMG1rcTN5',
 
   seo: {
     title: 'Riyasat Royalcrest European-Themed Plots, Panvel',

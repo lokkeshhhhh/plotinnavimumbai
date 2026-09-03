@@ -75,8 +75,28 @@ export const riyasatSankalpExtension: Property = {
   ],
 
   images: [
-    { src: 'https://cdn.prod.website-files.com/67b6bb5106e0b321737746fb/67e3a9be2a5b20cf9d2151e2_1.jpg', alt: 'Official site view of Riyasat Sankalp Extension' }
+    { 
+      src: 'https://cdn.prod.website-files.com/67b6bb5106e0b321737746fb/67e3a9be2a5b20cf9d2151e2_1.jpg', 
+      alt: 'Grand Entrance Gate of Riyasat Sankalp Extension',
+      caption: 'Grand Entry Gate & Wide Access Road'
+    },
+    { 
+      src: '/panvel-gated-township.jpg', 
+      alt: 'Plots Drone View of Riyasat Sankalp Extension',
+      caption: 'Plots Drone View & Mountain Vistas'
+    },
+    { 
+      src: '/riyasat-township.png', 
+      alt: 'Master Layout Plan of Riyasat Sankalp Extension',
+      caption: 'Collector NA Sanctioned Master Layout Plan'
+    },
+    { 
+      src: '/panvel-gated-township.jpg', 
+      alt: '40ft Internal Concrete Roads & Amenities',
+      caption: '40ft Wide Internal Concrete Roads & Water Network'
+    }
   ],
+  instagramReelUrl: 'https://www.instagram.com/realestate.nestora?igsh=M2lsMTdvMG1rcTN5&igsi=M2lsMTdvMG1rcTN5',
 
   seo: {
     title: 'Riyasat Sankalp Extension 1 & 2 NA Plots, Panvel',

@@ -48,6 +48,7 @@ export interface Property {
   images: { src: string; alt: string; caption?: string }[];
   droneVideoId?: string;
   droneVideoUrl?: string;
+  instagramReelUrl?: string;
   brochureUrl?: string;
   masterPlanUrl?: string;
   notes?: string[];

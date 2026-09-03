@@ -9,8 +9,18 @@ import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { Reveal } from '@/components/shared/Reveal';
 import TownshipMapWrapper from '@/components/property/TownshipMapWrapper';
 import { DroneVideoSection } from '@/components/property/DroneVideoSection';
-import { ShieldCheck, MapPin, CheckCircle2, ArrowRight, Phone, MessageCircle, Navigation, Tag } from 'lucide-react';
+import { ShieldCheck, MapPin, CheckCircle2, ArrowRight, Phone, MessageCircle, Navigation, Tag, ExternalLink } from 'lucide-react';
 import { site } from '@/content/site';
+
+function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+    </svg>
+  );
+}
 
 export const metadata: Metadata = {
   title: '100% Legal Townships Portfolio | Fixed Rates | PlotInNaviMumbai',
@@ -123,11 +133,19 @@ export default function PropertiesPage() {
                           {property.node.toUpperCase()} NODE
                         </span>
                       </div>
-                      <div className="absolute bottom-4 left-4 right-4">
-                        <div className="p-3 rounded-lg bg-ink/85 backdrop-blur-md border border-white/10 text-white text-xs font-mono flex items-center justify-between">
-                          <span className="text-white/70">MahaRERA:</span>
-                          <span className="font-bold text-sprout">{property.verification.rera.reference || 'Verified'}</span>
-                        </div>
+                      <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2">
+                        <span className="px-2.5 py-1 rounded bg-ink/85 backdrop-blur-md border border-white/10 text-white text-[0.6875rem] font-mono">
+                          📸 4 Real Photos
+                        </span>
+                        <a
+                          href={property.instagramReelUrl || site.social.instagram}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045] text-white text-[0.6875rem] font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-md hover:opacity-95 transition-opacity"
+                        >
+                          <InstagramIcon className="w-3 h-3" />
+                          <span>Drone Reel</span>
+                        </a>
                       </div>
                     </div>
 
@@ -184,9 +202,21 @@ export default function PropertiesPage() {
 
                       {/* Card Action Footer */}
                       <div className="pt-4 border-t border-line flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-                        <span className="font-mono text-xs text-muted">
-                          Zoned NA Title · Possession Ready
-                        </span>
+                        <div className="flex items-center gap-3">
+                          <a
+                            href={property.instagramReelUrl || site.social.instagram}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#833ab4]/10 hover:bg-[#833ab4]/20 text-[#833ab4] font-mono text-xs font-bold uppercase tracking-wider transition-colors border border-[#833ab4]/20"
+                          >
+                            <InstagramIcon className="w-3.5 h-3.5" />
+                            <span>Watch Drone Reel</span>
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+                          <span className="font-mono text-xs text-muted hidden sm:inline">
+                            · 4 Real Photos
+                          </span>
+                        </div>
                         <Link
                           href={`/properties/${property.node}/${property.slug}`}
                           className="inline-flex items-center justify-center gap-2 font-mono text-xs font-bold uppercase tracking-wider bg-canopy hover:bg-moss text-white px-6 py-3 rounded-[var(--radius)] transition-colors group shadow-xs"

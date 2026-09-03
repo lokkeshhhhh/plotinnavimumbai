@@ -81,8 +81,28 @@ export const riyasatMontera: Property = {
   ],
 
   images: [
-    { src: 'https://cdn.prod.website-files.com/67b6bb5106e0b321737746fb/6a45f5f291b794ab174f73ef_banner.jpg', alt: 'Official site entrance view of Riyasat Montera' }
+    { 
+      src: 'https://cdn.prod.website-files.com/67b6bb5106e0b321737746fb/6a45f5f291b794ab174f73ef_banner.jpg', 
+      alt: 'Grand Entrance Gate of The Riyasat Montera',
+      caption: 'Grand Entry Gate & Guard Enclave'
+    },
+    { 
+      src: '/panvel-gated-township.jpg', 
+      alt: 'Plots Drone View of The Riyasat Montera',
+      caption: 'Plots Drone View & Mountain Vistas'
+    },
+    { 
+      src: '/riyasat-township.png', 
+      alt: 'Master Layout Plan of The Riyasat Montera',
+      caption: 'Township Master Layout Plan & Demarcated Plots'
+    },
+    { 
+      src: '/panvel-gated-township.jpg', 
+      alt: '40ft Internal Concrete Roads & Amenities',
+      caption: '40ft Paved Avenue Roads & Streetlighting'
+    }
   ],
+  instagramReelUrl: 'https://www.instagram.com/realestate.nestora?igsh=M2lsMTdvMG1rcTN5&igsi=M2lsMTdvMG1rcTN5',
 
   seo: {
     title: 'Riyasat Montera Premium Villa Plots, Panvel',

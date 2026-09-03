@@ -129,7 +129,11 @@ export default async function PropertyDetailPage({ params }: Props) {
       <Container className="py-10">
         {/* Gallery */}
         <div className="mb-10">
-          <PropertyGallery images={property.images} name={property.name} />
+          <PropertyGallery 
+            images={property.images} 
+            name={property.name} 
+            instagramReelUrl={property.instagramReelUrl} 
+          />
         </div>
 
         {/* Mobile Enquiry Panel (shows before content on small screens) */}
