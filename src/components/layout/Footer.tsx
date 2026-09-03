@@ -121,7 +121,7 @@ export function Footer() {
 
           {/* Row 3: Details */}
           <div className="flex flex-col gap-8 md:flex-row md:items-end justify-between border-t border-white/20 pt-10">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-16 w-full max-w-4xl">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 w-full max-w-2xl">
               <div className="flex flex-col gap-2">
                 <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/60">Address</span>
                 <address className="not-italic text-[0.9375rem] text-white/80 leading-[1.6]">
@@ -144,16 +144,6 @@ export function Footer() {
                   )}
                   {(site.phone as string) && (site.phone as string) !== 'TODO_CLIENT' && (
                     <a href={`tel:${site.phone.replace(/\s+/g, '')}`} className="hover:text-white transition-colors">{site.phone}</a>
-                  )}
-                </div>
-              </div>
-              <div className="flex flex-col gap-2">
-                <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/60">Registration</span>
-                <div className="text-[0.9375rem] text-white/80 leading-[1.6]">
-                  {(site.reraRegistration as string) && (site.reraRegistration as string) !== 'TODO_CLIENT' ? (
-                    <span>MahaRERA: {site.reraRegistration}</span>
-                  ) : (
-                    <span>Verification details pending</span>
                   )}
                 </div>
               </div>
