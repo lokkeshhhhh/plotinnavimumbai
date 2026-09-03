@@ -8,6 +8,7 @@ import { Eyebrow } from '@/components/shared/Eyebrow';
 import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { Reveal } from '@/components/shared/Reveal';
 import TownshipMapWrapper from '@/components/property/TownshipMapWrapper';
+import { DroneVideoSection } from '@/components/property/DroneVideoSection';
 import { ShieldCheck, MapPin, CheckCircle2, ArrowRight, Phone, MessageCircle, Navigation, Tag } from 'lucide-react';
 import { site } from '@/content/site';
 
@@ -199,6 +200,34 @@ export default function PropertiesPage() {
                 </Reveal>
               );
             })}
+          </div>
+        </Container>
+      </Section>
+
+      {/* Aerial Drone Video Section */}
+      <Section tone="canopy" className="py-16 sm:py-24 border-b border-line text-white">
+        <Container>
+          <Reveal>
+            <div className="max-w-3xl mx-auto text-center mb-12">
+              <div className="mb-2">
+                <Eyebrow className="text-sprout">AERIAL INSPECTION</Eyebrow>
+              </div>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-white uppercase tracking-tight mb-4">
+                Townships Aerial Drone Tour
+              </h2>
+              <p className="text-sm sm:text-base font-sans text-white/80 leading-relaxed">
+                Watch actual aerial drone coverage of our gated plotted developments, internal concrete roads, plot demarcations, and scenic Sahyadri mountain surroundings in Panvel.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="max-w-5xl mx-auto">
+            <DroneVideoSection
+              videoId={site.featuredDroneVideoId}
+              videoUrl={site.featuredDroneVideoUrl}
+              title="Navi Mumbai & Panvel Plotted Townships Drone Walkthrough"
+              subtitle="Clear aerial perspective of plot boundaries, wide internal roads, underground electrical works, and green surroundings."
+            />
           </div>
         </Container>
       </Section>

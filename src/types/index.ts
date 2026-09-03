@@ -46,6 +46,8 @@ export interface Property {
   fit?: { profile: string; note: string }[];                 // 'First-time buyer' -> why
 
   images: { src: string; alt: string; caption?: string }[];
+  droneVideoId?: string;
+  droneVideoUrl?: string;
   brochureUrl?: string;
   masterPlanUrl?: string;
   notes?: string[];

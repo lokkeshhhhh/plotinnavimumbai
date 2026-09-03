@@ -7,6 +7,7 @@ import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
 import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { PropertyGallery } from '@/components/property/PropertyGallery';
+import { DroneVideoSection } from '@/components/property/DroneVideoSection';
 import { VerificationRecord } from '@/components/property/VerificationRecord';
 import { WhyWeLikeThis } from '@/components/property/WhyWeLikeThis';
 import { PropertyFit } from '@/components/property/PropertyFit';
@@ -14,6 +15,7 @@ import { NearbyLandmarks } from '@/components/property/NearbyLandmarks';
 import { PropertyEnquiryPanel } from '@/components/property/PropertyEnquiryPanel';
 import { StatusPill } from '@/components/shared/StatusPill';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { site } from '@/content/site';
 import { realEstateListingSchema, breadcrumbListSchema } from '@/lib/jsonld';
 import { ShieldCheck, CheckCircle2, ArrowRight, MapPin, Building, Sparkles } from 'lucide-react';
 
@@ -168,6 +170,16 @@ export default async function PropertyDetailPage({ params }: Props) {
                 </ul>
               </div>
             )}
+
+            {/* Aerial Drone Video Walkthrough */}
+            <div className="w-full">
+              <DroneVideoSection
+                videoId={property.droneVideoId || site.featuredDroneVideoId}
+                videoUrl={property.droneVideoUrl || site.featuredDroneVideoUrl}
+                title={`${property.name} Aerial Drone Walkthrough`}
+                subtitle={`Actual aerial view of ${property.name} site, demarcated plot boundaries, 40ft internal concrete roads, and scenic surroundings.`}
+              />
+            </div>
 
             {/* Why We Like This */}
             <div className="bg-white rounded-2xl border border-line p-6 sm:p-8 shadow-xs">

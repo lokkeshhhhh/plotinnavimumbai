@@ -15,6 +15,8 @@ export const site = {
     postalCode: '410221',
     country: 'IN'
   },
+  featuredDroneVideoUrl: 'https://youtube.com/@realestate.nestora?si=J3FNDE-Lh__xPZCC',
+  featuredDroneVideoId: '', // Paste your YouTube video ID (e.g., 'dQw4w9WgXcQ') or full YouTube URL here
   social: {
     instagram: 'https://www.instagram.com/realestate.nestora?igsh=M2lsMTdvMG1rcTN5&igsi=M2lsMTdvMG1rcTN5',
     linkedin: 'https://www.linkedin.com/in/rohit-kumawat-939756367?utm_source=share_via&utm_content=profile&utm_medium=member_android',
