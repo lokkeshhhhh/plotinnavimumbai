@@ -81,6 +81,8 @@ export const riyasatBliss: Property = {
     }
   ],
   instagramReelUrl: 'https://www.instagram.com/realestate.nestora?igsh=M2lsMTdvMG1rcTN5&igsi=M2lsMTdvMG1rcTN5',
+  droneVideoId: '', // Paste YouTube video ID (e.g. 'dQw4w9WgXcQ') or link for this township
+  droneVideoUrl: '',
 
   seo: {
     title: 'Riyasat Bliss Residential NA Plots, Panvel',

@@ -5,14 +5,18 @@ import Image from 'next/image';
 import { Property } from '@/types';
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
+import { ExternalLink, ShieldCheck, CheckCircle2, Play } from 'lucide-react';
+import { TownshipDroneModal } from './TownshipDroneModal';
 import { site } from '@/content/site';
-import { ExternalLink, ShieldCheck, CheckCircle2 } from 'lucide-react';
 
 interface PropertyGalleryProps {
   images: Property['images'];
   name: string;
-  instagramReelUrl?: string;
+  node?: string;
+  landmark?: string;
+  droneVideoId?: string;
   droneVideoUrl?: string;
+  instagramReelUrl?: string;
 }
 
 function InstagramIcon({ className = "w-5 h-5" }: { className?: string }) {
@@ -28,6 +32,10 @@ function InstagramIcon({ className = "w-5 h-5" }: { className?: string }) {
 export function PropertyGallery({
   images,
   name,
+  node = 'panvel',
+  landmark,
+  droneVideoId,
+  droneVideoUrl,
   instagramReelUrl,
 }: PropertyGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -126,20 +134,28 @@ export function PropertyGallery({
               </div>
             </div>
 
-            {/* Instagram Button Action */}
+            {/* Drone Video Modal Action */}
             <div className="relative z-10 pt-4 border-t border-white/10">
-              <a
-                href={instaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-xl font-mono text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045] hover:opacity-95 hover:scale-[1.01] transition-all duration-200 shadow-md group"
+              <TownshipDroneModal
+                propertyName={name}
+                node={node}
+                landmark={landmark}
+                droneVideoId={droneVideoId}
+                droneVideoUrl={droneVideoUrl}
+                instagramReelUrl={instagramReelUrl}
+                previewImage={currentImage.src}
               >
-                <InstagramIcon className="w-4 h-4" />
-                <span>Watch Drone Video Reel</span>
-                <ExternalLink className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-              </a>
+                <button
+                  type="button"
+                  className="w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-xl font-mono text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045] hover:opacity-95 hover:scale-[1.01] transition-all duration-200 shadow-md group cursor-pointer"
+                >
+                  <InstagramIcon className="w-4 h-4" />
+                  <span>Watch Drone Video Reel</span>
+                  <Play className="w-3.5 h-3.5 fill-white group-hover:scale-110 transition-transform" />
+                </button>
+              </TownshipDroneModal>
               <p className="text-center font-mono text-[0.6875rem] text-white/50 mt-2">
-                @realestate.nestora · Official Instagram Profile
+                Actual On-Ground Drone Footage
               </p>
             </div>
           </div>

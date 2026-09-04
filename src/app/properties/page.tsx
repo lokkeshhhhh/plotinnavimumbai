@@ -9,7 +9,8 @@ import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { Reveal } from '@/components/shared/Reveal';
 import TownshipMapWrapper from '@/components/property/TownshipMapWrapper';
 import { DroneVideoSection } from '@/components/property/DroneVideoSection';
-import { ShieldCheck, MapPin, CheckCircle2, ArrowRight, Phone, MessageCircle, Navigation, Tag, ExternalLink } from 'lucide-react';
+import { TownshipDroneModal } from '@/components/property/TownshipDroneModal';
+import { ShieldCheck, MapPin, CheckCircle2, ArrowRight, Phone, MessageCircle, Navigation, Tag, ExternalLink, Play } from 'lucide-react';
 import { site } from '@/content/site';
 
 function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
@@ -134,15 +135,23 @@ export default function PropertiesPage() {
                         </span>
                       </div>
                       <div className="absolute bottom-4 right-4 flex items-center gap-2">
-                        <a
-                          href={property.instagramReelUrl || site.social.instagram}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045] text-white text-[0.6875rem] font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-md hover:opacity-95 transition-opacity"
+                        <TownshipDroneModal
+                          propertyName={property.name}
+                          node={property.node}
+                          landmark={property.location.landmark}
+                          droneVideoId={property.droneVideoId}
+                          droneVideoUrl={property.droneVideoUrl}
+                          instagramReelUrl={property.instagramReelUrl}
+                          previewImage={property.images[0]?.src}
                         >
-                          <InstagramIcon className="w-3 h-3" />
-                          <span>Drone Reel</span>
-                        </a>
+                          <button
+                            type="button"
+                            className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045] text-white text-[0.6875rem] font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-md hover:opacity-95 hover:scale-[1.02] transition-all cursor-pointer"
+                          >
+                            <InstagramIcon className="w-3 h-3" />
+                            <span>Drone Reel</span>
+                          </button>
+                        </TownshipDroneModal>
                       </div>
                     </div>
 
@@ -200,16 +209,24 @@ export default function PropertiesPage() {
                       {/* Card Action Footer */}
                       <div className="pt-4 border-t border-line flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
                         <div className="flex items-center gap-3">
-                          <a
-                            href={property.instagramReelUrl || site.social.instagram}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#833ab4]/10 hover:bg-[#833ab4]/20 text-[#833ab4] font-mono text-xs font-bold uppercase tracking-wider transition-colors border border-[#833ab4]/20"
+                          <TownshipDroneModal
+                            propertyName={property.name}
+                            node={property.node}
+                            landmark={property.location.landmark}
+                            droneVideoId={property.droneVideoId}
+                            droneVideoUrl={property.droneVideoUrl}
+                            instagramReelUrl={property.instagramReelUrl}
+                            previewImage={property.images[0]?.src}
                           >
-                            <InstagramIcon className="w-3.5 h-3.5" />
-                            <span>Watch Drone Reel</span>
-                            <ExternalLink className="w-3 h-3" />
-                          </a>
+                            <button
+                              type="button"
+                              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#833ab4]/10 hover:bg-[#833ab4]/20 text-[#833ab4] font-mono text-xs font-bold uppercase tracking-wider transition-colors border border-[#833ab4]/20 cursor-pointer"
+                            >
+                              <InstagramIcon className="w-3.5 h-3.5" />
+                              <span>Watch Drone Reel</span>
+                              <Play className="w-3 h-3 ml-0.5 fill-[#833ab4]" />
+                            </button>
+                          </TownshipDroneModal>
                           <span className="font-mono text-xs text-muted hidden sm:inline">
                             · 4 Real Photos
                           </span>
@@ -231,29 +248,33 @@ export default function PropertiesPage() {
         </Container>
       </Section>
 
-      {/* Aerial Drone Video Section */}
-      <Section tone="canopy" className="py-16 sm:py-24 border-b border-line text-white">
-        <Container>
+      {/* Mumbai 3.0 (Third Mumbai) Mega Video Documentary Section */}
+      <Section tone="canopy" className="py-20 sm:py-28 border-b border-line text-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-sprout/15 via-transparent to-transparent pointer-events-none" />
+        <Container className="relative z-10">
           <Reveal>
             <div className="max-w-3xl mx-auto text-center mb-12">
-              <div className="mb-2">
-                <Eyebrow className="text-sprout">AERIAL INSPECTION</Eyebrow>
+              <div className="mb-3">
+                <Eyebrow className="text-sprout font-bold tracking-widest">MUMBAI 3.0 · SPECIAL DOCUMENTARY</Eyebrow>
               </div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-white uppercase tracking-tight mb-4">
-                Townships Aerial Drone Tour
+              <h2 className="font-display text-2xl sm:text-4xl font-bold text-white uppercase tracking-tight mb-4">
+                Mumbai 3.0 (Third Mumbai) Megaprojects & Plotted Corridors
               </h2>
-              <p className="text-sm sm:text-base font-sans text-white/80 leading-relaxed">
-                Watch actual aerial drone coverage of our gated plotted developments, internal concrete roads, plot demarcations, and scenic Sahyadri mountain surroundings in Panvel.
+              <p className="text-sm sm:text-base font-sans text-white/80 leading-relaxed max-w-2xl mx-auto">
+                Exclusive ground-level video breakdown of the Navi Mumbai International Airport (NMIA), Atal Setu connectivity, NAINA master planning, and why plotted land along this corridor is poised for historic 10-year appreciation.
               </p>
             </div>
           </Reveal>
 
           <div className="max-w-5xl mx-auto">
             <DroneVideoSection
-              videoId={site.featuredDroneVideoId}
-              videoUrl={site.featuredDroneVideoUrl}
-              title="Navi Mumbai & Panvel Plotted Townships Drone Walkthrough"
-              subtitle="Clear aerial perspective of plot boundaries, wide internal roads, underground electrical works, and green surroundings."
+              videoId={site.mumbai3VideoId || site.featuredDroneVideoId}
+              videoUrl={site.mumbai3VideoUrl || site.featuredDroneVideoUrl}
+              title="Mumbai 3.0 (Third Mumbai) Ground-Zero Walkthrough"
+              subtitle="Special video analysis by Rohit Kumawat & PlotInNaviMumbai.com advisory team."
+              badgeText="Mumbai 3.0 Ground-Zero Video"
+              emptyPlaceholderTitle="Mumbai 3.0 Special Video Coming Soon"
+              emptyPlaceholderSubtitle="Rohit Kumawat dwara banaya ja raha Mumbai 3.0, Atal Setu aur Panvel plotted townships ka video tour jald hi yahan live stream hoga."
             />
           </div>
         </Container>

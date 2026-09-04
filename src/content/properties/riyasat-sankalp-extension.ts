@@ -81,6 +81,8 @@ export const riyasatSankalpExtension: Property = {
     }
   ],
   instagramReelUrl: 'https://www.instagram.com/realestate.nestora?igsh=M2lsMTdvMG1rcTN5&igsi=M2lsMTdvMG1rcTN5',
+  droneVideoId: '', // Paste YouTube video ID or link for this township
+  droneVideoUrl: '',
 
   seo: {
     title: 'Riyasat Sankalp Extension 1 & 2 NA Plots, Panvel',

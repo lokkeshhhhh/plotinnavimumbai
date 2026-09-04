@@ -9,6 +9,9 @@ interface DroneVideoSectionProps {
   videoUrl?: string;
   title?: string;
   subtitle?: string;
+  badgeText?: string;
+  emptyPlaceholderTitle?: string;
+  emptyPlaceholderSubtitle?: string;
 }
 
 // Helper to extract YouTube Video ID from any URL format
@@ -45,6 +48,9 @@ export function DroneVideoSection({
   videoUrl,
   title = 'Township Aerial Drone Video Tour',
   subtitle = 'Watch actual on-ground drone walkthrough and infrastructure progress from our YouTube channel.',
+  badgeText = 'Actual Site Drone Coverage',
+  emptyPlaceholderTitle = 'YouTube Video Link Ready',
+  emptyPlaceholderSubtitle = 'Aap apna YouTube video link ya ID yahan paste kar sakte hain aur video automatically play hone lagega.',
 }: DroneVideoSectionProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const activeId = extractYouTubeId(videoId || videoUrl);
@@ -56,7 +62,7 @@ export function DroneVideoSection({
         <div>
           <div className="flex items-center gap-2 text-sprout font-mono text-xs font-bold uppercase tracking-wider mb-1.5">
             <Video className="w-4 h-4" />
-            <span>Actual Site Drone Coverage</span>
+            <span>{badgeText}</span>
           </div>
           <h3 className="font-display text-xl sm:text-2xl font-bold text-white uppercase tracking-tight">
             {title}
@@ -121,11 +127,11 @@ export function DroneVideoSection({
             <div className="w-16 h-16 rounded-2xl bg-white/10 text-sprout flex items-center justify-center mb-4">
               <Video className="w-8 h-8" />
             </div>
-            <h4 className="font-display text-lg font-bold text-white mb-2">
-              YouTube Drone Video Link Ready
+            <h4 className="font-display text-lg sm:text-xl font-bold text-white mb-2">
+              {emptyPlaceholderTitle}
             </h4>
             <p className="font-sans text-xs sm:text-sm text-white/70 max-w-md mb-6">
-              Aap apne YouTube video ka link ya video ID provide kar sakte hain, aur video yahan automatically stream hone lagega.
+              {emptyPlaceholderSubtitle}
             </p>
             <a
               href={channelUrl}

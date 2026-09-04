@@ -15,6 +15,9 @@ export const site = {
     postalCode: '410221',
     country: 'IN'
   },
+  // Mumbai 3.0 (Third Mumbai) Documentary & Vision Video
+  mumbai3VideoUrl: '', // Paste your YouTube video URL (e.g. 'https://www.youtube.com/watch?v=...') here
+  mumbai3VideoId: '',  // Or paste YouTube video ID directly (e.g. 'dQw4w9WgXcQ')
   featuredDroneVideoUrl: 'https://youtube.com/@realestate.nestora?si=J3FNDE-Lh__xPZCC',
   featuredDroneVideoId: '', // Paste your YouTube video ID (e.g., 'dQw4w9WgXcQ') or full YouTube URL here
   social: {

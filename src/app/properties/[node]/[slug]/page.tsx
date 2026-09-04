@@ -132,6 +132,10 @@ export default async function PropertyDetailPage({ params }: Props) {
           <PropertyGallery 
             images={property.images} 
             name={property.name} 
+            node={property.node}
+            landmark={property.location.landmark}
+            droneVideoId={property.droneVideoId}
+            droneVideoUrl={property.droneVideoUrl}
             instagramReelUrl={property.instagramReelUrl} 
           />
         </div>
