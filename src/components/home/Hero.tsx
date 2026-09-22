@@ -101,9 +101,13 @@ export function Hero() {
             variants={containerVariants}
             className="w-full"
           >
-            {/* Eyebrow */}
-            <motion.div variants={itemVariants} className="mb-6">
+            {/* Eyebrow and RERA Badge */}
+            <motion.div variants={itemVariants} className="mb-6 flex flex-wrap items-center gap-3">
               <Eyebrow className="text-sprout font-semibold">NAVI MUMBAI · PLOTS & LAND</Eyebrow>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-sprout text-ink shadow-sm">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                RERA NO: RAJ/A/2025/16444
+              </span>
             </motion.div>
 
             {/* H1 Headline */}

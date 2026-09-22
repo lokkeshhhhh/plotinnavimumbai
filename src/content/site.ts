@@ -1,6 +1,7 @@
 export const site = {
   name: 'PlotInNaviMumbai.com',
   legalName: 'Riyasat Infra & Advisory',
+  reraNumber: 'RAJ/A/2025/16444',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://plotinnavimumbai.com',
   tagline: 'Honest guidance on land in Navi Mumbai',
   description: 'Independent advice on residential and commercial plots across Ulwe, Kharghar, Panvel, Taloja and Dronagiri. We check the documents before we recommend.',
